@@ -55,7 +55,7 @@ STATES, AND WHAT TO TELL YOUR PERSON
 - done: results lists the finished files. Fetch each one and hand it to your person.
 - needs_info: We need more to do it; message says what. Tell your person, and hand in a new job with a clearer request or another file.
 - failed: We could not do it; message says why. Tell your person why.
-Typical time for this task: 9 seconds of work once the job starts (median of 11 test runs). When other jobs are ahead of yours, position says how many.
+Typical time for this task: 9 seconds of work once the job starts (median of 12 test runs). When other jobs are ahead of yours, position says how many.
 The time limit of one job is 5 minutes.
 
 
