@@ -1,0 +1,32 @@
+# The files of the task pages (https://teale.com/tasks/) in this repository.
+# One line per file: its git blob id, two spaces, its path. A file that is not listed here is not ours.
+# Written by the publishing tool with every update of these pages.
+c993be68809f06210fc0aa27242bd712f5d71d58  agents/bank-statement-to-excel.txt
+8365f83d0442ec5b36be7926da2a5e58b38ba949  agents/colorize-photo.txt
+ec28b5050c2e580c3851878c16b0168eb6226776  agents/index.txt
+ff1d3f73bb64e1115b69628f8e8d866157525c8a  agents/remove-from-photo.txt
+eb29bb1ab2536ed9c65f39476da0f4ebba319e45  agents/restore-old-photo.txt
+0c8b5ca96d05295860ec5d6a041f610b4fca9db2  agents/scan-to-word.txt
+565206c7793468e4600ee22f1daed7b746960a89  agents/tasks.json
+d6ecd434a2afdfce4c07e601c7e83443fc177e61  bank-statement-to-excel/index.html
+cff378e2c86a7422905b235145f9b4ecc5cde0fa  colorize-photo/index.html
+d2cef5d681cdffbe0831729e1f3a2312d95fbe4f  history/index.html
+f567d2cba836c06a747028ce1dd90066a8a94a08  job/index.html
+6210ebebc1b1613adf3f1d405dcefa81d7cfb736  llms.txt
+a4c14c7d7f46ae2708d733fe80e8af9b474c7dad  remove-from-photo/index.html
+e7ccbff5d5d8b53bf6586da2122ba629b1223c63  restore-old-photo/index.html
+9c95338777d3a27430655688fe67db7a498225ea  robots.txt
+8e4437aa082fa8cbd826bc02deb8d2829bcd8169  scan-to-word/index.html
+1e7a5985fa366187182684fd5f77cdf690178e2b  sitemap.xml
+50244c3a2c1d6a7390be0981b0189b915293389a  tasks-assets/app.js
+3b230bedd584d30d8b59db7b0b599f5e3aed9d3e  tasks-assets/job.js
+b834d3fa408a9990295929a8040ee72f0e8fde6a  tasks-assets/samples/restore-old-photo-after.jpg
+685584a00bcf3e90f172b84f4f05fea3873d395d  tasks-assets/samples/restore-old-photo-before.jpg
+9b7009077fa6b0ce12454170da32b7dbdb47134c  tasks-assets/share/bank-statement-to-excel.png
+136c3563d90637a431ec44737c6a78e4135485be  tasks-assets/share/colorize-photo.png
+a22a5eee5670ffa5dc675d97ae32ed9df9cc2999  tasks-assets/share/home.png
+6b3c11ec1a42d04282b1c6b0613c740887fe1ae9  tasks-assets/share/remove-from-photo.png
+0648b9267bef1beba2ea824d41f56a29dd59a42e  tasks-assets/share/restore-old-photo.png
+b398d59054d7f7413ab9da655f0f776a0c72daa5  tasks-assets/share/scan-to-word.png
+5e05566140cdd5f2a854d0199d23fc9290e0fe84  tasks-assets/style.css
+8dae9bf3866a83535ff84114fc6d40a52d161e8f  tasks/index.html

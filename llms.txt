@@ -1,0 +1,81 @@
+# Teale - Distributed Inference for Local AI
+
+> Teale is a distributed inference network for local AI, routing OpenAI-compatible requests across idle personal devices running open models.
+
+## Teale: drop a file, say what you want, get it done
+
+Drop a file, say in one sentence what you want, and get it back done. It is free right now. If we cannot do a job, we tell you why. Files are deleted after 7 days. The work is done by software on our own machines; files are not sent to any outside AI service.
+
+How it works: drop one to three files on a task page, write one sentence about what you want and start the job. It starts as soon as the file is in, and a private link shows the job and then the clean file. Free right now. We run these jobs on our own machines, so during this promotion there is nothing to pay. No account and no password.
+
+Agents can hand in the same jobs over plain HTTP for their person: https://teale.com/agents/index.txt (one instructions page per task, below; the same facts as JSON at https://teale.com/agents/tasks.json). There is no pay step: the job starts when the agent hands it in.
+
+## Tasks
+
+### Convert a bank statement PDF to Excel
+
+- Page: https://teale.com/bank-statement-to-excel/
+- Instructions for agents: https://teale.com/agents/bank-statement-to-excel.txt
+- What it does: Turn PDF statements into a clean spreadsheet. Where the statement prints balances, we check that the rows add up and tell you.
+- You drop: PDF bank statements, typed or scanned. Up to 3 files.
+- You get: One Excel file (.xlsx) with date, description, money out, money in and balance, one sheet per statement.
+- Regular price: ~~$5~~ Free during the promotion.
+- Typical time: 9 seconds from the start of the work to the finished file (median of 11 test runs)
+- Limits: It does not connect to your bank. You drop the PDF statements you already have. Where a statement prints no balance, there is nothing to check the rows against, so you get the rows without the check. If no table of transactions can be found, we ask instead of guessing. Up to 3 PDF files and 25 MB per file in one job.
+
+### Restore an old photo
+
+- Page: https://teale.com/restore-old-photo/
+- Instructions for agents: https://teale.com/agents/restore-old-photo.txt
+- What it does: Scratches, dust, tears and fading cleaned up, faces left as they are, with a repainted version to compare.
+- You drop: One photo: JPEG, PNG, WebP or HEIC.
+- You get: The restored picture, in the same shape as the original. When it has faces, also a second version with the faces repainted.
+- Regular price: ~~$5~~ Free during the promotion.
+- Typical time: 4 min 17 s from the start of the work to the finished file (median of 8 test runs)
+- Limits: In the version with the faces kept, larger damage that lies on a face stays. A repainted face can stop looking like the person. That is why the first version leaves faces alone, and why you get both versions. Restored pictures can come out a little darker and more neutral in tone than a sepia original. One photo per job. You get a file, not a print.
+
+### Remove a person or object from a photo
+
+- Page: https://teale.com/remove-from-photo/
+- Instructions for agents: https://teale.com/agents/remove-from-photo.txt
+- What it does: Name who or what should go. Everything else stays your own photo.
+- You drop: One photo: JPEG, PNG, WebP or HEIC.
+- You get: The same photo without the person or thing you named.
+- Regular price: ~~$5~~ Free during the promotion.
+- Typical time: 4 min 20 s from the start of the work to the finished file (median of 4 test runs)
+- Limits: If your request is too vague to act on, we ask rather than guess. If the edit would repaint most of the picture, it is tried again, at most three times. If it still does not work, we tell you instead of sending a bad result. One photo per job.
+
+### Colorize a black-and-white photo
+
+- Page: https://teale.com/colorize-photo/
+- Instructions for agents: https://teale.com/agents/colorize-photo.txt
+- What it does: Natural colours for a black-and-white photo, with the light and detail of your original kept.
+- You drop: One black-and-white photo: JPEG, PNG, WebP or HEIC.
+- You get: The photo in natural colours.
+- Regular price: ~~$5~~ Free during the promotion.
+- Typical time: 4 min 16 s from the start of the work to the finished file (median of 7 test runs)
+- Limits: Colours are a likely guess, not a record of the real ones, unless you name them. A photo that is already in colour is not changed: we tell you instead. It adds colour only. For scratches, tears and fading, use the old photo restoration task first. One photo per job.
+
+### Convert a scanned PDF or handwriting to Word
+
+- Page: https://teale.com/scan-to-word/
+- Instructions for agents: https://teale.com/agents/scan-to-word.txt
+- What it does: Typed pages or handwriting turned into a Word document you can edit, with tables kept as tables where we can find them.
+- You drop: PDF, JPEG, PNG or HEIC. Up to 3 files and 10 pages in all.
+- You get: One Word file (.docx) with headings, paragraphs and tables as text.
+- Regular price: ~~$5~~ Free during the promotion.
+- Typical time: 11 seconds from the start of the work to the finished file (median of 9 test runs)
+- Limits: Up to 3 files and 10 pages in all. Handwriting is best effort: hard-to-read writing gives more [unclear] marks. You get editable text with its structure, not an exact copy of how the page looks.
+
+## Something else
+
+The page of all tasks (https://teale.com/tasks/) has an open drop box for any other file job: a file, one sentence and an email. Sending it costs nothing; if we can do it, we write back, and if not, nothing is owed.
+
+## Good to know
+
+- What does it cost? Nothing right now. The regular price is $5, and while this promotion runs we do every job for free: no card, no account. When the promotion ends, the price stands on this page before you send a file. A job you have already sent stays free.
+- What happens to my files? Everything is done by software on our own machines; your files are not sent to any outside AI service. Your files and the results are deleted after 7 days, and your private link is the only way to them.
+- Is there a limit? Yes, so that everyone gets a turn: two jobs in line at a time, three an hour, ten a day.
+- Files up to 25 MB each; no account and no password needed.
+- Recently completed jobs: https://teale.com/history/
+- These pages are being tested; the figures shown are test runs on our own files.

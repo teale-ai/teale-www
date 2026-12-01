@@ -1,0 +1,49 @@
+Teale: file jobs an AI agent can hand in for its person
+
+Free right now. We run these jobs on our own machines, so during this promotion there is nothing to pay.
+
+An agent hands in a file and a one-sentence request over plain HTTP, asks for the state, and fetches the clean
+file. The job starts when it is handed in. If we cannot do a job, we say why. Each task has its own instructions
+page with copy-ready curl lines.
+
+
+TASKS
+- Bank statement to Excel: Turn PDF statements into a clean spreadsheet. Where the statement prints balances, we check that the rows add up and tell you. Regular price: ~~$5~~ Free during the promotion.
+  Instructions: https://teale.com/agents/bank-statement-to-excel.txt
+- Restore an old photo: Scratches, dust, tears and fading cleaned up, faces left as they are, with a repainted version to compare. Regular price: ~~$5~~ Free during the promotion.
+  Instructions: https://teale.com/agents/restore-old-photo.txt
+- Remove a person or object: Name who or what should go. Everything else stays your own photo. Regular price: ~~$5~~ Free during the promotion.
+  Instructions: https://teale.com/agents/remove-from-photo.txt
+- Colorize a black-and-white photo: Natural colours for a black-and-white photo, with the light and detail of your original kept. Regular price: ~~$5~~ Free during the promotion.
+  Instructions: https://teale.com/agents/colorize-photo.txt
+- Scan or handwriting to Word: Typed pages or handwriting turned into a Word document you can edit, with tables kept as tables where we can find them. Regular price: ~~$5~~ Free during the promotion.
+  Instructions: https://teale.com/agents/scan-to-word.txt
+
+
+THE FLOW
+1. POST https://tailor96s-mac-studio.tail3e51ae.ts.net/dp/agent/jobs (multipart/form-data: task, instruction, email optional, file)
+   -> 201 with job_id, state received, position, free, price, job_url, status_url and next.
+2. Tell your person the job is free and has started; they can watch it on job_url.
+3. GET status_url every 15 seconds until the state is done, needs_info or failed.
+4. GET the url of each entry in results for the finished files.
+
+
+PRICE
+Price: free during the promotion. There is no pay step and no pay link: the job starts when you hand it in. Tell your person it is free.
+When the promotion ends, this page will say how paying works. Nothing of that is built.
+
+
+FAIR USE
+Every job is real work on our own machines, so these limits give everyone a turn. "From you" counts the address
+your calls come from. Each limit answers with its code:
+- At most 2 jobs from you in line or working at the same time: busy_source (429). Tell your person the next job goes in once one of the two has finished. Wait until one is done, needs_info or failed, then hand in the next.
+- At most 3 jobs from you an hour: limit_source (429). Tell your person it can go in a little later, and try again in an hour.
+- At most 10 jobs from you a day (a UTC day): limit_day_source (429). Tell your person that is today's limit of 10 free jobs, and hand the job in tomorrow.
+- At most 300 free jobs a day over all (a UTC day): limit_day (429). Tell your person today's free jobs are used up, and hand the job in tomorrow.
+
+
+The same facts for a program: https://teale.com/agents/tasks.json
+Something else: people can use the open drop box on the page of all tasks (https://teale.com/tasks/). There is no call
+for agents for it yet.
+Files are deleted 7 days after a job was handed in.
+Never send passwords, card numbers, bank logins or any other secret.

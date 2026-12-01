@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /job/
+
+Sitemap: https://teale.com/sitemap.xml
