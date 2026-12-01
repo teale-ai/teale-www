@@ -20,7 +20,7 @@ Agents can hand in the same jobs over plain HTTP for their person: https://teale
 - You drop: PDF bank statements, typed or scanned. Up to 3 files.
 - You get: One Excel file (.xlsx) with date, description, money out, money in and balance, one sheet per statement.
 - Regular price: ~~$5~~ Free during the promotion.
-- Typical time: 9 seconds from the start of the work to the finished file (median of 12 test runs)
+- Typical time: 9 seconds from the start of the work to the finished file (median of 13 test runs)
 - Limits: It does not connect to your bank. You drop the PDF statements you already have. Where a statement prints no balance, there is nothing to check the rows against, so you get the rows without the check. If no table of transactions can be found, we ask instead of guessing. Up to 3 PDF files and 25 MB per file in one job.
 
 ### Restore an old photo
