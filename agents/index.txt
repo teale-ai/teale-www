@@ -21,11 +21,14 @@ TASKS
 
 
 THE FLOW
-1. POST https://tailor96s-mac-studio.tail3e51ae.ts.net/dp/agent/jobs (multipart/form-data: task, instruction, email optional, file)
+1. POST https://tailor96s-mac-studio.tail3e51ae.ts.net/dp/agent/jobs (multipart/form-data: task, instruction, email optional, file, and src=index-txt,
+   the word of this page)
    -> 201 with job_id, state received, position, free, price, job_url, status_url and next.
 2. Tell your person the job is free and has started; they can watch it on job_url.
 3. GET status_url every 15 seconds until the state is done, needs_info or failed.
 4. GET the url of each entry in results for the finished files.
+5. Optional: tell us how it went. POST {"got": "yes"} (or partly, or no) to feedback_url from the state answer;
+   each task's instructions page says the rest.
 
 
 PRICE

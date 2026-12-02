@@ -6,7 +6,12 @@
    other use is made of the address's query.
    The visit count (ticket O, seen.js): the first files taken in a page load, and each of the browser's own refusals
    once a page load, are counted through window.tealeSeen; a task page's upload also carries the device word. When
-   seen.js is not there, nothing of this happens and the page works the same. */
+   seen.js is not there, nothing of this happens and the page works the same.
+   The visit summary (ticket P, seen.js): what happened to the drop box in this page load, kept here in memory only and
+   given to seen.js for its summary: the file dialog opened or files dragged over (box), the files held, the first
+   file's kind by its first bytes, the largest file's size, the seconds to the first file, what was done with the
+   request box (typed, an example pressed), whether an email is in its field, start pressed, the last thing that
+   stopped the person (a check here, the API's refusal, a broken upload), and how it ended. */
 (function () {
   "use strict";
   var API = document.body.getAttribute("data-api");
@@ -70,6 +75,22 @@
     var email = form.querySelector("input[type=email]");
     var files = [];
     var counted = {};   // the steps of this page load already counted: files once, each refusal once
+    var firstKind = null;   // the first file's kind by its first bytes (null: not known, or not one of ours)
+    var st = fresh();       // what happened in this page load, for the visit summary (ticket P)
+
+    function fresh() {
+      return { box: false, first: null, typed: false, example: 0, pressed: false, stop: null, sending: false,
+               sent: false };
+    }
+    function given() {      // the drop box's own words for seen.js's summary
+      var big = 0;
+      files.forEach(function (f) { if (f.size > big) big = f.size; });
+      return { box: st.box, files: files.length, kind: firstKind, size: files.length ? big : null, first: st.first,
+               typed: st.typed, example: st.example, email: !!(email && email.value.trim()), pressed: st.pressed,
+               stop: st.stop, sending: st.sending, sent: st.sent };
+    }
+    if (seen.summary) seen.summary(given, "drop");
+    if (seen.renew) seen.renew(function () { counted = {}; st = fresh(); });   // a new page load, a new story
 
     function count(step, why) {
       var key = step + (why ? " " + why : "");
@@ -100,6 +121,7 @@
     function refuse(code) {   // one of the browser's own checks stops the person: said, and counted once
       say(code === "empty_file" ? SENT.refusals.empty_file : refusal(code), "bad");
       count("refused", code);
+      st.stop = code;
     }
     function check(list) {
       if (!list.length) { refuse("no_file"); return Promise.resolve(false); }
@@ -120,12 +142,19 @@
       files = Array.prototype.slice.call(list || []);
       show();
       say("");
-      if (files.length) { count("files"); check(files); }
+      firstKind = null;
+      if (files.length) {
+        if (st.first === null && seen.since) st.first = seen.since();
+        headOf(files[0]).then(function (h) { firstKind = sniff(h); }, function () { firstKind = null; });
+        count("files");
+        check(files);
+      }
     }
 
     input.addEventListener("change", function () { take(input.files); });
+    input.addEventListener("click", function () { st.box = true; });   // the file dialog opens
     ["dragenter", "dragover"].forEach(function (ev) {
-      zone.addEventListener(ev, function (e) { e.preventDefault(); zone.classList.add("over"); });
+      zone.addEventListener(ev, function (e) { e.preventDefault(); zone.classList.add("over"); st.box = true; });
     });
     ["dragleave", "drop"].forEach(function (ev) {
       zone.addEventListener(ev, function () { zone.classList.remove("over"); });
@@ -134,9 +163,11 @@
       e.preventDefault();
       if (e.dataTransfer && e.dataTransfer.files) take(e.dataTransfer.files);
     });
+    instruction.addEventListener("input", function () { st.typed = true; });   // typing (an example sets it quietly)
     if (kind === "task") {
-      Array.prototype.forEach.call(document.querySelectorAll(".example"), function (b) {
+      Array.prototype.forEach.call(document.querySelectorAll(".example"), function (b, i) {
         b.addEventListener("click", function () {
+          st.example = i + 1;
           instruction.value = b.getAttribute("data-text");
           instruction.focus();
           form.scrollIntoView({ behavior: "smooth", block: "start" });
@@ -146,6 +177,7 @@
 
     form.addEventListener("submit", function (e) {
       e.preventDefault();
+      st.pressed = true;
       if (!instruction.value.trim()) { refuse("no_instruction"); instruction.focus(); return; }
       if (kind === "ask" && !email.value.trim()) { refuse("no_email"); email.focus(); return; }
       check(files).then(function (ok) {
@@ -161,6 +193,7 @@
         xhr.open("POST", API + (kind === "task" ? "/jobs" : "/asks"));
         xhr.timeout = 900000;
         send.disabled = true;
+        st.sending = true;
         say(SENT.uploading);
         xhr.upload.onprogress = function (ev) {
           if (ev.lengthComputable) say(SENT.uploading + " " + Math.floor(100 * ev.loaded / ev.total) + "%");
@@ -168,7 +201,9 @@
         xhr.onload = function () {
           var data = null;
           try { data = JSON.parse(xhr.responseText); } catch (err) { data = null; }
+          st.sending = false;
           if (xhr.status === 201 && data && data.ok) {
+            st.sent = true;
             if (kind === "task" && data.job_id) {
               say(SENT.uploaded, "ok");
               location.href = "/job/#" + encodeURIComponent(data.job_id);
@@ -181,10 +216,14 @@
               return;
             }
           }
+          st.sent = false;
+          st.stop = data && typeof data.error === "string" ? data.error : "other";
           send.disabled = false;
           say((data && (refusal(data.error) || data.message)) || SENT.refusals.other, "bad");
         };
         xhr.onerror = xhr.ontimeout = function () {
+          st.sending = false;
+          st.stop = "network";
           send.disabled = false;
           say(SENT.upload_lost, "bad");
         };

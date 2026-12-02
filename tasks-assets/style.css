@@ -155,6 +155,16 @@ textarea:focus, input[type=email]:focus { outline: 2px solid var(--teal); outlin
 .results img { display: block; max-width: 100%; height: auto; margin: 0 0 1rem; border: 1px solid var(--dim); }
 .result { margin-bottom: 1.5rem; }
 .result .btn { margin-bottom: .75rem; }
+/* the question after a done job (ticket P): one quiet line below the result, its answers as buttons like the examples */
+.ask { margin: 0 0 1.5rem; color: var(--muted); }
+.ask:empty { margin: 0; }      /* empty, it takes no room; never display: none, so its aria-live is heard */
+.ask p { margin: 0 0 .5rem; }
+.choices { display: flex; flex-wrap: wrap; gap: .5rem; }
+.choice {
+  font: inherit; font-size: .85rem; color: var(--teal); background: transparent; border: 1px solid var(--dim);
+  padding: .45rem .9rem; cursor: pointer; text-align: left;
+}
+.choice:hover { border-color: var(--teal); }
 .providers { margin-top: 3rem; padding-top: 1rem; border-top: 1px solid var(--dim); color: var(--muted); }
 .updated { margin-top: 2rem; }
 .foot { margin-top: 3rem; color: var(--muted); font-size: .8rem; }

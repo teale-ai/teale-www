@@ -12,7 +12,8 @@
    "task": "the slug of a task below",
    "instruction": "one sentence, at most 1000 characters",
    "email": "optional",
-   "file": "1 to the task's max_files files"
+   "file": "1 to the task's max_files files",
+   "src": "tasks-json"
   },
   "answer": [
    "job_id",
@@ -37,10 +38,48 @@
   "url": "https://tailor96s-mac-studio.tail3e51ae.ts.net/dp/jobs/{job_id}/result/{n}",
   "note": "one call per entry in results; the url of each entry is the same address"
  },
+ "feedback": {
+  "optional": true,
+  "method": "POST",
+  "url": "https://tailor96s-mac-studio.tail3e51ae.ts.net/dp/jobs/{job_id}/feedback",
+  "when": "the state is done",
+  "body": "JSON, for example {\"got\": \"yes\"}",
+  "fields": {
+   "got": [
+    "yes",
+    "partly",
+    "no"
+   ],
+   "why": {
+    "words": [
+     "wrong",
+     "missing",
+     "quality",
+     "not_asked",
+     "slow",
+     "other"
+    ],
+    "only_with": [
+     "partly",
+     "no"
+    ],
+    "meaning": {
+     "wrong": "something in it is wrong",
+     "missing": "something is missing",
+     "quality": "the quality",
+     "not_asked": "not what was asked",
+     "slow": "too slow",
+     "other": "something else"
+    }
+   }
+  },
+  "answer": "204 with no body; the first answer of each field stands",
+  "note": "tell us how it went; feedback_url in the state answer is the same address"
+ },
  "states": {
   "received": "The job has started and is in line; position is how many jobs are ahead of it (0: it is next). Tell your person it is in line.",
   "working": "The job runs. Tell your person it is being worked on.",
-  "done": "results lists the finished files. Fetch each one and hand it to your person.",
+  "done": "results lists the finished files. Fetch each one and hand it to your person. feedback_url is where you can tell us how it went (optional).",
   "needs_info": "We need more to do it; message says what. Tell your person, and hand in a new job with a clearer request or another file.",
   "failed": "We could not do it; message says why. Tell your person why."
  },
@@ -178,8 +217,8 @@
     "regular": "5.00",
     "note": "Free during the promotion."
    },
-   "typical_secs": 9,
-   "typical": "9 seconds from the start of the work to the finished file (median of 15 test runs)",
+   "typical_secs": 10,
+   "typical": "10 seconds from the start of the work to the finished file (median of 18 test runs)",
    "page": "https://teale.com/bank-statement-to-excel/",
    "instructions": "https://teale.com/agents/bank-statement-to-excel.txt",
    "examples": [

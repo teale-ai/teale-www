@@ -26,12 +26,13 @@ WHAT TO SEND
 - file: one file. JPEG, PNG, WebP or HEIC, up to 25 MB. The kind is read from the file's first bytes, not its name.
 - instruction: your person's request in one sentence, at most 1,000 characters. For example: Fix the scratches and the fading.
 - email (optional): only used to reach your person about this file.
+- src: task-txt, the word of this page (it tells us where you read the call; leave it out if you like).
 
 
-THE THREE CALLS
+THE CALLS
 1. Hand in the job. Run it in the folder that holds file.jpg, and put your person's request in instruction:
 
-curl -s -F task=restore-old-photo -F "instruction=Fix the scratches and the fading." -F "file=@file.jpg" https://tailor96s-mac-studio.tail3e51ae.ts.net/dp/agent/jobs
+curl -s -F task=restore-old-photo -F src=task-txt -F "instruction=Fix the scratches and the fading." -F "file=@file.jpg" https://tailor96s-mac-studio.tail3e51ae.ts.net/dp/agent/jobs
 
    The answer (201) holds job_id, state (received), position, free (true), price, job_url, status_url and next.
    The job has started: tell your person it is free and in line. They can watch it on job_url.
@@ -48,12 +49,22 @@ curl -s "https://tailor96s-mac-studio.tail3e51ae.ts.net/dp/jobs/$JOB_ID"
 
 curl -s -f -O -J "https://tailor96s-mac-studio.tail3e51ae.ts.net/dp/jobs/$JOB_ID/result/1"
 
+4. Optional: tell us how it went. Only for a job that is done; the first answer of each field stands. It
+   helps us make these jobs better and changes nothing for this one. feedback_url in the state answer is
+   the same address:
+
+curl -s -X POST -d '{"got": "yes"}' "https://tailor96s-mac-studio.tail3e51ae.ts.net/dp/jobs/$JOB_ID/feedback"
+
+   got: yes, partly or no. With partly or no you may add why: wrong (something in it is wrong), missing (something
+   is missing), quality (the quality), not_asked (not what was asked), slow (too slow), other (something else). For
+   example {"got": "partly", "why": "missing"}. The answer is 204 with no body.
+
 
 STATES, AND WHAT TO TELL YOUR PERSON
 - received: The job has started and is in line; position is how many jobs are ahead of it (0: it is next). Tell your person it is in line.
   When retry is there ({"try": 2, "of": 3}), the machines were busy and the job is tried again by itself (try 2 of 3): tell your person it takes a few minutes longer, and hand in nothing new.
 - working: The job runs. Tell your person it is being worked on.
-- done: results lists the finished files. Fetch each one and hand it to your person.
+- done: results lists the finished files. Fetch each one and hand it to your person. feedback_url is where you can tell us how it went (optional).
 - needs_info: We need more to do it; message says what. Tell your person, and hand in a new job with a clearer request or another file.
 - failed: We could not do it; message says why. Tell your person why.
 Typical time for this task: 4 min 17 s of work once the job starts (median of 8 test runs). When other jobs are ahead of yours, position says how many.

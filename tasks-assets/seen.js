@@ -4,14 +4,28 @@
    page works exactly as before. Nothing is stored in the browser (no cookie, no localStorage, no sessionStorage, no
    IndexedDB) and no call carries an id of any kind. Every value is one word from a fixed list the API holds:
      page    this page (the script tag's data-page: a task, tasks, history, job)
-     step    open (once a page load; the job page sends it itself, after its first answer), files, refused, download
+     step    open (once a page load; the job page sends it itself, after its first answer), files, refused, download,
+             leave (ticket P, below)
      device  phone, tablet or desktop (device() below)
      from    with open: where the visit came from, as one word (from() below); the address never leaves the browser
      test    true when the page was opened with our test key (?t=...; the key itself is never put in a call) or shows
              one of our test jobs
      auto    true when a program drives the browser (navigator.webdriver)
-   app.js and job.js send their steps through window.tealeSeen(fields). In node (the tests) only the two pure functions
-   are given out. */
+   app.js and job.js send their steps through window.tealeSeen(fields).
+   The visit summary (ticket P): the page keeps what happened during this page load in its own memory and tells it in
+   ONE summary of fixed words, the step leave, when the page is hidden (visibilitychange to hidden, and pagehide), and
+   only when something changed since the summary it sent last. A later summary REPLACES the earlier one: it carries
+   the earlier one whole, exactly as it was sent (without its own was), in was; the API takes one from the earlier
+   one's count and adds one to the new one's, so a page load counts once however often its page is hidden and shown
+   again. A page given back from the browser's back-and-forward store (pageshow with persisted) is a new page load: a
+   new open, a new story. The words of a summary:
+     on a page with a drop box (a task page, the directory of tasks): from; secs (how long the page was visible, as a
+       range); depth (the last block of the page that was in view for at least a second: the word of its data-block
+       attribute, so a new block needs a word in the API's list and no change here); and the drop box's own words,
+       which app.js gives (box, files, file_kind: the ticket's kind, size, first, request, example, email, pressed,
+       stop, end);
+     on the job page: task, state (at the open), state_end, secs, saw_end, took, asked, answered (job.js gives them).
+   The history page sends no summary. In node (the tests) only the pure functions and the fixed lists are given out. */
 (function () {
   "use strict";
   var TEALE = ["teale.com", "www.teale.com"];
@@ -25,6 +39,17 @@
     ["chatgpt", "chatgpt.com"], ["chatgpt", "chat.openai.com"], ["perplexity", "perplexity.ai"],
     ["claude", "claude.ai"]
   ];
+  // ticket P: the fixed lists of a summary (the same as the API's, lib/dpfunnel.py)
+  var SECS = ["0-4", "5-14", "15-29", "30-59", "60-179", "180-599", "600+"];   // seconds, as a range
+  var SECS_FROM = [0, 5, 15, 30, 60, 180, 600];                                 // where each range starts
+  var KINDS = ["jpeg", "png", "webp", "heic", "pdf", "docx"];   // the first file's kind by its first bytes, else other
+  // what stopped the person last: the page's own checks, the API's refusals a drop box can show, network (an upload
+  // that broke off); any other code is other
+  var STOPS = ["no_file", "too_many", "too_big", "empty_file", "wrong_type", "no_instruction", "no_email", "origin",
+               "bad_form", "bad_task", "instruction_too_long", "bad_email", "body_too_big", "busy_hour",
+               "limit_source", "queue_full", "storage_full", "busy_uploads", "busy_unpaid", "timeout", "store_failed",
+               "busy_source", "limit_day_source", "limit_day", "network", "other"];
+  var MB = 1048576;
 
   // phone: a coarse main pointer (a finger) and a short side under 600 CSS pixels; tablet: a coarse main pointer and
   // a short side of 600 to 1099; desktop: everything else (a fine main pointer, or a finger on a screen 1100 or more
@@ -73,8 +98,67 @@
     return engine(host) || "other";
   }
 
-  if (typeof module === "object" && module.exports) {   // node: the tests of the two pure functions
-    module.exports = { device: device, from: from };
+  // ---------- ticket P: the summary's pure functions ----------
+  function range(secs) {   // a number of seconds as one of SECS (an unknown or negative number as the first)
+    var word = SECS[0];
+    for (var i = 0; i < SECS.length; i++) if (secs >= SECS_FROM[i]) word = SECS[i];
+    return word;
+  }
+
+  function size(bytes) {   // the largest file: under 1 MB, under 5 MB, under 25 MB, over
+    if (typeof bytes !== "number") return "none";
+    return bytes < MB ? "lt1" : bytes < 5 * MB ? "lt5" : bytes < 25 * MB ? "lt25" : "over";
+  }
+
+  // the summary of a page with a drop box, from what the page holds: s.from, s.secs (seconds visible), s.depth (the
+  // word of the last block read), and app.js's: s.box, s.files (how many held), s.kind (the first file's, by its first
+  // bytes), s.size (the largest file's bytes), s.first (seconds from the open to the first file, or null), s.typed,
+  // s.example (the number of the example pressed last, or 0), s.email, s.pressed, s.stop, s.sending, s.sent
+  function dropSummary(s) {
+    var held = s.files || 0;
+    return {
+      from: s.from, secs: range(s.secs), depth: s.depth || "none", box: !!s.box,
+      files: held >= 3 ? "3+" : String(held),
+      file_kind: !held ? "none" : KINDS.indexOf(s.kind) >= 0 ? s.kind : "other",
+      size: held ? size(s.size) : "none",
+      first: typeof s.first === "number" ? range(s.first) : "none",
+      request: s.typed ? (s.example ? "both" : "typed") : s.example ? "example" : "none",
+      example: s.example >= 1 && s.example <= 3 ? String(s.example) : "none",
+      email: !!s.email, pressed: !!s.pressed,
+      stop: !s.stop ? "none" : STOPS.indexOf(s.stop) >= 0 ? s.stop : "other",
+      end: s.sent ? "sent" : s.sending ? "sending" : s.pressed ? "stopped" : "left"
+    };
+  }
+
+  // the summary of the job page: s.task (a task of ours, or null), s.state (the state at the open), s.stateEnd, s.secs
+  // and job.js's s.sawEnd, s.took, s.asked, s.answered
+  function jobSummary(s) {
+    return { task: s.task || "none", state: s.state || "none", state_end: s.stateEnd || "none", secs: range(s.secs),
+             saw_end: !!s.sawEnd, took: !!s.took, asked: !!s.asked, answered: !!s.answered };
+  }
+
+  // the replace rule: the body to send for a summary, given the one sent last (null: none yet). Nothing to send when it
+  // says what the last one said; else the summary, with the last one whole, exactly as it was sent, in was
+  function replaceBody(last, body) {
+    if (last && JSON.stringify(last) === JSON.stringify(body)) return null;
+    if (!last) return body;
+    var out = {};
+    for (var k in body) if (Object.prototype.hasOwnProperty.call(body, k)) out[k] = body[k];
+    out.was = last;
+    return out;
+  }
+
+  // a block is in view when at least half of it is visible, or, for one taller than the window, when it fills at least
+  // half of the window (top and bottom as the window sees them; height the window's)
+  function inView(top, bottom, height) {
+    var visible = Math.min(bottom, height) - Math.max(top, 0);
+    return visible > 0 && visible >= Math.min(bottom - top, height) / 2;
+  }
+
+  if (typeof module === "object" && module.exports) {   // node: the tests of the pure functions and the lists
+    module.exports = { device: device, from: from, range: range, size: size, dropSummary: dropSummary,
+                       jobSummary: jobSummary, replaceBody: replaceBody, inView: inView, SECS: SECS, KINDS: KINDS,
+                       STOPS: STOPS };
     return;
   }
 
@@ -89,13 +173,16 @@
   // the test key: only whether there is one, read before app.js drops it from the address bar
   try { TEST = !!new URLSearchParams(location.search).get("t"); } catch (e) { TEST = false; }
 
-  function send(fields) {
+  function build(fields) {
+    var body = { page: PAGE, device: DEVICE };
+    for (var k in fields) if (Object.prototype.hasOwnProperty.call(fields, k) && k !== "test") body[k] = fields[k];
+    if (TEST || fields.test === true) body.test = true;
+    if (navigator.webdriver) body.auto = true;
+    return body;
+  }
+  function post(body) {
     try {
       if (!API || !PAGE) return;
-      var body = { page: PAGE, device: DEVICE };
-      for (var k in fields) if (Object.prototype.hasOwnProperty.call(fields, k) && k !== "test") body[k] = fields[k];
-      if (TEST || fields.test === true) body.test = true;
-      if (navigator.webdriver) body.auto = true;
       var text = JSON.stringify(body);
       if (navigator.sendBeacon) { navigator.sendBeacon(API + "/seen", text); return; }
       var x = new XMLHttpRequest();   // only where there is no sendBeacon: a string is text/plain here too
@@ -104,7 +191,99 @@
       x.send(text);
     } catch (e) { /* counted or not, the page goes on */ }
   }
+  function send(fields) {
+    try { post(build(fields)); } catch (e) { /* counted or not, the page goes on */ }
+  }
+
+  // ---------- ticket P: this page load's story, in this page's memory only ----------
+  function now() { return Date.now(); }
+  var FROM = "none", story = null, given = null, kind = null, renew = [], blocks = [], pending = false;
+  try { FROM = from(document.referrer, location.search, location.hostname); } catch (e) { FROM = "none"; }
+  function visible() { return document.visibilityState !== "hidden"; }
+  function newStory() {
+    story = { opened: now(), shownMs: 0, shownSince: visible() ? now() : null, reached: -1, since: [], last: null };
+  }
+  function shown() { return story.shownMs + (story.shownSince !== null ? now() - story.shownSince : 0); }
+  function pause() {   // the page is hidden: its visible time stops, and a block must be in view again for a second
+    story.shownMs = shown();
+    story.shownSince = null;
+    story.since = [];
+  }
+  function look() {    // the blocks in view now; one that stays in view for a second has been read
+    try {
+      if (!visible() || !blocks.length) return;
+      var height = window.innerHeight || document.documentElement.clientHeight, t = now();
+      for (var i = 0; i < blocks.length; i++) {
+        var r = blocks[i][0].getBoundingClientRect();
+        if (!inView(r.top, r.bottom, height)) { story.since[i] = null; continue; }
+        if (story.since[i] == null) { story.since[i] = t; setTimeout(look, 1050); }
+        else if (t - story.since[i] >= 1000 && i > story.reached) story.reached = i;
+      }
+    } catch (e) { /* the depth stays as it was */ }
+  }
+  function scrolled() {    // at most one look a frame while the page scrolls
+    if (pending) return;
+    pending = true;
+    var then = function () { pending = false; look(); };
+    try {
+      if (window.requestAnimationFrame) window.requestAnimationFrame(then);
+      else setTimeout(then, 50);
+    } catch (e) { pending = false; }
+  }
+  function summarize() {   // the summary, sent when it says something new
+    try {
+      if (!given || !API || !PAGE) return;
+      var own = given(), secs = shown() / 1000, words;
+      if (kind === "job") {
+        own.secs = secs;
+        words = jobSummary(own);
+      } else {
+        own.from = FROM;
+        own.secs = secs;
+        own.depth = story.reached >= 0 ? blocks[story.reached][1] : "none";
+        words = dropSummary(own);
+      }
+      var fields = { step: "leave" };
+      for (var k in words) if (Object.prototype.hasOwnProperty.call(words, k)) fields[k] = words[k];
+      if (own.test === true) fields.test = true;    // the job page showing one of our test jobs
+      var body = build(fields), out = replaceBody(story.last, body);
+      if (!out) return;
+      post(out);
+      story.last = body;
+    } catch (e) { /* counted or not, the page goes on */ }
+  }
+  newStory();
+  try {
+    blocks = Array.prototype.map.call(document.querySelectorAll("[data-block]"), function (el) {
+      return [el, el.getAttribute("data-block")];
+    });
+  } catch (e) { blocks = []; }
+  document.addEventListener("visibilitychange", function () {
+    if (!visible()) { pause(); summarize(); }
+    else { story.shownSince = now(); look(); }
+  });
+  window.addEventListener("pagehide", function () { pause(); summarize(); });
+  window.addEventListener("pageshow", function (e) {
+    if (!e.persisted) return;
+    try {       // a page given back from the back-and-forward store: a new page load
+      newStory();
+      FROM = from(document.referrer, location.search, location.hostname);
+      for (var i = 0; i < renew.length; i++) { try { renew[i](); } catch (err) { /* the next one goes on */ } }
+      if (PAGE !== "job") send({ step: "open", from: FROM });
+      look();
+    } catch (err) { /* counted or not, the page goes on */ }
+  });
+  window.addEventListener("scroll", scrolled, { passive: true });
+  window.addEventListener("resize", scrolled);
+  setTimeout(look, 0);
+
   send.device = DEVICE;
+  // app.js and job.js: summary(fn, "drop" or "job") gives the page's own words at the time of a summary; since() is
+  // the seconds from this page load's open; renew(fn) runs fn when a page load starts again from the back-and-forward
+  // store
+  send.summary = function (fn, pageKind) { given = fn; kind = pageKind; };
+  send.since = function () { return (now() - story.opened) / 1000; };
+  send.renew = function (fn) { renew.push(fn); };
   window.tealeSeen = send;
-  if (PAGE && PAGE !== "job") send({ step: "open", from: from(document.referrer, location.search, location.hostname) });
+  if (PAGE && PAGE !== "job") send({ step: "open", from: FROM });
 })();
