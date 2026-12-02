@@ -25,7 +25,14 @@
        which app.js gives (box, files, file_kind: the ticket's kind, size, first, request, example, email, pressed,
        stop, end);
      on the job page: task, state (at the open), state_end, secs, saw_end, took, asked, answered (job.js gives them).
-   The history page sends no summary. In node (the tests) only the pure functions and the fixed lists are given out. */
+   The history page sends no summary.
+   The ad words (ticket Q), only while the price door is switched on (ADS, which the build says as it publishes this
+   script): a visit that came from a paid ad gets one of four from words in place of the one from() gives (google_ads,
+   bing_ads, chatgpt_ads, other_ads: paid() below, from the address the visitor arrived with; the address never leaves
+   the browser) and ad, the slot of its ad (a01 to a40, or none); a visit that was not paid has no ad at all. Both go
+   with the open, the summary and (app.js, through visit()) the hand-in. The job page of a door job says door, and the
+   share buttons are counted (step share, job.js).
+   In node (the tests) only the pure functions and the fixed lists are given out. */
 (function () {
   "use strict";
   var TEALE = ["teale.com", "www.teale.com"];
@@ -50,6 +57,16 @@
                "limit_source", "queue_full", "storage_full", "busy_uploads", "busy_unpaid", "timeout", "store_failed",
                "busy_source", "limit_day_source", "limit_day", "network", "other"];
   var MB = 1048576;
+  // ticket Q: the ad words. A click mark names the ad network itself; else utm_medium names paid traffic (as Google
+  // Analytics reads it: anything with cp in it, ppc, retargeting, anything starting paid; and display, banner, ad, ads,
+  // sem) and utm_source says where. The slot of the ad is utm_content, a01 to a40; anything else there is none.
+  var ADS_FROM = ["google_ads", "bing_ads", "chatgpt_ads", "other_ads"];
+  var MARKS = [["google_ads", "gclid"], ["google_ads", "gbraid"], ["google_ads", "wbraid"], ["bing_ads", "msclkid"]];
+  var SOURCES = [["google_ads", /google|adwords/], ["bing_ads", /bing|microsoft|msn/], ["chatgpt_ads", /chatgpt|openai/]];
+  var PAID_MEDIUM = /^(.*cp.*|ppc|retargeting|paid.*|display|banner|ads?|sem)$/;
+  var SLOT = /^a(0[1-9]|[1-3][0-9]|40)$/;
+  // the price door's switch as published (build.py writes true here while tasks.json door.on is true)
+  var ADS = true;
 
   // phone: a coarse main pointer (a finger) and a short side under 600 CSS pixels; tablet: a coarse main pointer and
   // a short side of 600 to 1099; desktop: everything else (a fine main pointer, or a finger on a screen 1100 or more
@@ -98,6 +115,30 @@
     return engine(host) || "other";
   }
 
+  // ticket Q: one value of the address's query, decoded, trimmed and in lower case; null when it is not there
+  function param(search, name) {
+    var m = new RegExp("[?&]" + name + "=([^&#]*)").exec(search || "");
+    if (!m) return null;
+    try { return decodeURIComponent(m[1].replace(/\+/g, " ")).trim().toLowerCase(); } catch (e) { return ""; }
+  }
+
+  // ticket Q: a visit from a paid ad, from the query of the address it arrived with: { from: one of ADS_FROM, ad: a
+  // slot or none }; null when the visit was not paid (then from() says where it came from)
+  function paid(search) {
+    var word = null, i;
+    for (i = 0; i < MARKS.length && !word; i++) if (param(search, MARKS[i][1]) !== null) word = MARKS[i][0];
+    if (!word) {
+      var medium = param(search, "utm_medium") || "", source = param(search, "utm_source") || "";
+      if (!medium || !source || !PAID_MEDIUM.test(medium)) return null;
+      word = "other_ads";
+      for (i = 0; i < SOURCES.length; i++) {
+        if (SOURCES[i][1].test(source)) { word = SOURCES[i][0]; break; }
+      }
+    }
+    var slot = param(search, "utm_content");
+    return { from: word, ad: slot && SLOT.test(slot) ? slot : "none" };
+  }
+
   // ---------- ticket P: the summary's pure functions ----------
   function range(secs) {   // a number of seconds as one of SECS (an unknown or negative number as the first)
     var word = SECS[0];
@@ -116,7 +157,7 @@
   // s.example (the number of the example pressed last, or 0), s.email, s.pressed, s.stop, s.sending, s.sent
   function dropSummary(s) {
     var held = s.files || 0;
-    return {
+    var out = {
       from: s.from, secs: range(s.secs), depth: s.depth || "none", box: !!s.box,
       files: held >= 3 ? "3+" : String(held),
       file_kind: !held ? "none" : KINDS.indexOf(s.kind) >= 0 ? s.kind : "other",
@@ -128,13 +169,17 @@
       stop: !s.stop ? "none" : STOPS.indexOf(s.stop) >= 0 ? s.stop : "other",
       end: s.sent ? "sent" : s.sending ? "sending" : s.pressed ? "stopped" : "left"
     };
+    if (s.ad) out.ad = s.ad;   // ticket Q: a paid visit's ad slot
+    return out;
   }
 
   // the summary of the job page: s.task (a task of ours, or null), s.state (the state at the open), s.stateEnd, s.secs
-  // and job.js's s.sawEnd, s.took, s.asked, s.answered
+  // and job.js's s.sawEnd, s.took, s.asked, s.answered, and (ticket Q) s.door, the page of a door job
   function jobSummary(s) {
-    return { task: s.task || "none", state: s.state || "none", state_end: s.stateEnd || "none", secs: range(s.secs),
-             saw_end: !!s.sawEnd, took: !!s.took, asked: !!s.asked, answered: !!s.answered };
+    var out = { task: s.task || "none", state: s.state || "none", state_end: s.stateEnd || "none", secs: range(s.secs),
+                saw_end: !!s.sawEnd, took: !!s.took, asked: !!s.asked, answered: !!s.answered };
+    if (s.door) out.door = true;
+    return out;
   }
 
   // the replace rule: the body to send for a summary, given the one sent last (null: none yet). Nothing to send when it
@@ -158,7 +203,7 @@
   if (typeof module === "object" && module.exports) {   // node: the tests of the pure functions and the lists
     module.exports = { device: device, from: from, range: range, size: size, dropSummary: dropSummary,
                        jobSummary: jobSummary, replaceBody: replaceBody, inView: inView, SECS: SECS, KINDS: KINDS,
-                       STOPS: STOPS };
+                       STOPS: STOPS, paid: paid, ADS_FROM: ADS_FROM, ADS: ADS };
     return;
   }
 
@@ -197,8 +242,18 @@
 
   // ---------- ticket P: this page load's story, in this page's memory only ----------
   function now() { return Date.now(); }
-  var FROM = "none", story = null, given = null, kind = null, renew = [], blocks = [], pending = false;
-  try { FROM = from(document.referrer, location.search, location.hostname); } catch (e) { FROM = "none"; }
+  var FROM = "none", AD = null, story = null, given = null, kind = null, renew = [], blocks = [], pending = false;
+  function arrival() {   // where this visit came from: a paid ad's words (ticket Q, only with ADS), else from()
+    var p = ADS ? paid(location.search) : null;
+    FROM = p ? p.from : from(document.referrer, location.search, location.hostname);
+    AD = p ? p.ad : null;
+  }
+  function opened() {    // the open of this page load, with the ad slot of a paid visit
+    var f = { step: "open", from: FROM };
+    if (AD) f.ad = AD;
+    return f;
+  }
+  try { arrival(); } catch (e) { FROM = "none"; AD = null; }
   function visible() { return document.visibilityState !== "hidden"; }
   function newStory() {
     story = { opened: now(), shownMs: 0, shownSince: visible() ? now() : null, reached: -1, since: [], last: null };
@@ -239,6 +294,7 @@
         words = jobSummary(own);
       } else {
         own.from = FROM;
+        if (AD) own.ad = AD;
         own.secs = secs;
         own.depth = story.reached >= 0 ? blocks[story.reached][1] : "none";
         words = dropSummary(own);
@@ -267,9 +323,9 @@
     if (!e.persisted) return;
     try {       // a page given back from the back-and-forward store: a new page load
       newStory();
-      FROM = from(document.referrer, location.search, location.hostname);
+      arrival();
       for (var i = 0; i < renew.length; i++) { try { renew[i](); } catch (err) { /* the next one goes on */ } }
-      if (PAGE !== "job") send({ step: "open", from: FROM });
+      if (PAGE !== "job") send(opened());
       look();
     } catch (err) { /* counted or not, the page goes on */ }
   });
@@ -284,6 +340,9 @@
   send.summary = function (fn, pageKind) { given = fn; kind = pageKind; };
   send.since = function () { return (now() - story.opened) / 1000; };
   send.renew = function (fn) { renew.push(fn); };
+  // ticket Q: this visit's words for a hand-in (app.js), only while the door is switched on: { from, ad } (ad null
+  // when the visit was not paid); null when it is off
+  send.visit = function () { return ADS ? { from: FROM, ad: AD } : null; };
   window.tealeSeen = send;
-  if (PAGE && PAGE !== "job") send({ step: "open", from: FROM });
+  if (PAGE && PAGE !== "job") send(opened());
 })();

@@ -11,7 +11,16 @@
    over it, never moving it) asks it with three buttons, then the reasons as buttons after partly or no, then a short
    thank-you; never for a job that ended needs_info or failed. The answer goes to the job's own address
    (POST /jobs/<id>/feedback), silently, and belongs to the job only. Its words come from the page data (tasks.json
-   feedback); so does the line after a yes, only while the price question is switched on. */
+   feedback), and so does any further line after a yes that the data holds.
+   The price door (ticket Q; its words, the pay step's and the share line's, are in the page data only while the door
+   is switched on): a door job (the API says door: true) waiting for its pay press shows what was handed in, its price
+   (the job's own, from the API) and ONE button that leads to paying; pressing it calls the job's pay step with the
+   mode door, which takes no money and starts the job, and the page says at once, and from then on, that this job is
+   on us; then it goes on as every job page does. Before the press the link to another job is hidden, so the only way
+   on is the button. Every call to seen.js of a door job's page says door (and its state unpaid while it waits). After
+   a yes, every done job's page asks for a share: plain links to each network's own share address (the task page's
+   address on teale.com, built into the data; never this job's), opened in a new tab, and a button that copies the
+   address; each network counted once a page load (step share). */
 (function () {
   "use strict";
   var API = document.body.getAttribute("data-api");
@@ -33,6 +42,9 @@
   var seen = window.tealeSeen || function () {};
   var opened = false, ours = false;   // ours: one of our test jobs (the API says test: true)
   var FB = DATA.feedback || null, askEl = document.getElementById("job-ask");
+  // ticket Q: the pay step's words and the share line's (none while the door is switched off)
+  var DOOR = DATA.door || null, SHARE = DATA.share || null, payEl = document.getElementById("job-pay");
+  var door = false, jobWords = {}, shared = {}, paying = false, onUs = false;
   var LOOK_SECS = 20;                 // the result on the screen this long, and the question comes
   var looked = 0, lookTimer = null, asking = false, lines = 0, last = { task: null, state: null };
   // this page load's story for the visit summary (ticket P)
@@ -40,7 +52,7 @@
   var END = { done: 1, needs_info: 1, failed: 1 };
   if (seen.summary) seen.summary(function () {      // test: one of our test jobs, as on the open
     return { task: story.task, state: story.state, stateEnd: story.stateEnd, sawEnd: story.sawEnd, took: story.took,
-             asked: story.asked, answered: story.answered, test: ours };
+             door: door, asked: story.asked, answered: story.answered, test: ours };
   }, "job");
   if (seen.renew) seen.renew(function () {    // a new page load from the back-and-forward store: a new open
     opened = false;
@@ -52,7 +64,7 @@
                needs_info: "needs_info", failed: "failed" };   // anything else, and no job at all: gone
 
   function counted(task, state) {   // the open of this page load, once
-    var word = WORD[state] || "gone";
+    var word = door && state === "awaiting_payment" ? "unpaid" : WORD[state] || "gone";
     last = { task: task, state: state };
     if (task && DATA.tasks[task]) story.task = task;
     if (story.state === null) story.state = word;
@@ -62,7 +74,11 @@
     opened = true;
     var f = { step: "open", state: word, test: ours };
     if (task && DATA.tasks[task]) f.task = task;
-    seen(f);
+    seen(mark(f));
+  }
+  function mark(f) {   // ticket Q: a door job's page says so in every call
+    if (door) f.door = true;
+    return f;
   }
 
   function net(text) { netEl.textContent = text || ""; netEl.className = "status" + (text ? " bad" : ""); }
@@ -91,7 +107,7 @@
       a.href = r.url;
       a.textContent = "Download " + r.name + " (" + size(r.bytes || 0) + ")";
       a.addEventListener("click", function () {
-        if (task && r.n >= 1 && r.n <= 9) seen({ step: "download", task: task, n: String(r.n), test: ours });
+        if (task && r.n >= 1 && r.n <= 9) seen(mark({ step: "download", task: task, n: String(r.n), test: ours }));
         story.took = true;
         ask(task);
       });
@@ -114,6 +130,16 @@
       again.textContent = "Start another job: " + t.card;
     }
     var typical = t ? "Typical time for this task: " + t.typical + "." : "";
+    door = j.door === true && !!DOOR && !!payEl;   // ticket Q: a door job, while the door is switched on
+    jobWords = { from: j.from, ad: j.ad };
+    again.parentNode.hidden = door && j.state === "awaiting_payment";
+    if (door && j.state === "awaiting_payment") {   // its pay step: nothing else to wait for until it is pressed
+      end(DOOR.waiting, DOOR.handed.replace("{files}", j.files === 1 ? DOOR.one_file
+                                                      : DOOR.many_files.replace("{n}", j.files)));
+      payStep(j);
+      return true;
+    }
+    if (door) said();
     if (j.state === "awaiting_payment") {   // a job made before the promotion that was never started
       end(ST.awaiting_payment);
       var link = document.getElementById("job-resend-link");
@@ -149,6 +175,152 @@
     end(ST.earlier);   // a job from before ticket E keeps its old state until it is deleted
     return true;
   }
+  // ticket Q: the pay step of a door job, which charges nothing
+  function money(price) {   // the job's own price from the API: {amount: "5.00", currency: "USD"} -> $5
+    var a = price && price.amount ? String(price.amount) : "";
+    if (!a) return "";
+    if (price.currency !== "USD") return a + " " + price.currency;
+    return "$" + (/\.00$/.test(a) ? a.slice(0, -3) : a);
+  }
+  function payStep(j) {
+    if (paying || payEl.querySelector("button")) return;
+    var cost = money(j.price);
+    payEl.innerHTML = "";
+    var p = document.createElement("p");
+    p.textContent = DOOR.price.replace("{price}", cost);
+    var b = document.createElement("button");
+    b.type = "button";
+    b.id = "pay-btn";
+    b.className = "btn btn-primary";
+    b.textContent = DOOR.pay.replace("{price}", cost);
+    var st = document.createElement("p");
+    st.className = "status";
+    st.setAttribute("role", "alert");
+    b.addEventListener("click", function () { press(b, st); });
+    payEl.appendChild(p);
+    payEl.appendChild(b);
+    payEl.appendChild(st);
+    payEl.hidden = false;
+  }
+  function press(b, st) {   // the job's own pay step, mode door; never waited on twice, never tried again by itself
+    if (paying) return;
+    paying = true;
+    var label = b.textContent;
+    b.disabled = true;
+    b.textContent = DOOR.sending;
+    st.textContent = "";
+    st.className = "status";
+    function back(text) {
+      paying = false;
+      b.disabled = false;
+      b.textContent = label;
+      st.textContent = text;
+      st.className = "status bad";
+    }
+    var x = new XMLHttpRequest();
+    x.open("POST", API + "/jobs/" + encodeURIComponent(id) + "/pay");
+    x.timeout = 20000;
+    x.onload = function () {
+      var a = null;
+      try { a = JSON.parse(x.responseText); } catch (e) { a = null; }
+      if (x.status === 200 && a && a.ok) {
+        said(true);
+        paying = false;
+        poll();
+        return;
+      }
+      var code = a && typeof a.error === "string" ? a.error : "other";
+      back(DOOR.refusals[code] || SENT.refusals[code] || (a && a.message) || SENT.refusals.other);
+    };
+    x.onerror = x.ontimeout = function () { back(SENT.lost); };
+    x.send(JSON.stringify({ mode: "door" }));   // a string: text/plain, so no preflight
+  }
+  function said(now) {      // this job is on us: at once after the press, and from then on
+    if (onUs) return;
+    onUs = true;
+    payEl.innerHTML = "";
+    var p = document.createElement("p");
+    p.className = "on-us";
+    p.textContent = DOOR.on_us;
+    payEl.appendChild(p);
+    payEl.hidden = false;
+    if (now) {
+      p.tabIndex = -1;
+      p.focus();
+    }
+  }
+
+  // ticket Q: after a yes, the share line: plain links to each network's own share address, and copy link
+  function shareLine(task) {
+    var links = SHARE && task && SHARE.links[task];
+    if (!links) return;
+    var group = document.createElement("div");
+    var q = document.createElement("p");
+    q.id = "job-share-q";
+    q.textContent = SHARE.line;
+    group.setAttribute("role", "group");
+    group.setAttribute("aria-labelledby", q.id);
+    group.appendChild(q);
+    var row = document.createElement("div");
+    row.className = "choices";
+    var note = document.createElement("p");
+    note.className = "small";
+    note.setAttribute("aria-live", "polite");
+    SHARE.networks.forEach(function (n) {
+      var a = document.createElement("a");
+      a.className = "choice";
+      a.href = links[n[0]];
+      a.target = "_blank";
+      a.rel = "noopener noreferrer";
+      a.textContent = n[1];
+      a.addEventListener("click", function () { shareCounted(task, n[0]); });
+      row.appendChild(a);
+    });
+    var c = document.createElement("button");
+    c.type = "button";
+    c.className = "choice";
+    c.textContent = SHARE.copy;
+    c.addEventListener("click", function () {
+      shareCounted(task, "copy");
+      copy(links.copy, function (ok) {
+        note.textContent = ok ? SHARE.copied : SHARE.copy_failed.replace("{url}", links.copy);
+      });
+    });
+    row.appendChild(c);
+    group.appendChild(row);
+    group.appendChild(note);
+    askEl.appendChild(group);
+  }
+  function shareCounted(task, network) {   // once a page load per network
+    if (shared[network]) return;
+    shared[network] = true;
+    var f = { step: "share", task: task, network: network, test: ours };
+    if (jobWords.from) f.from = jobWords.from;
+    if (jobWords.ad) f.ad = jobWords.ad;
+    seen(mark(f));
+  }
+  function copy(text, done) {
+    function old() {
+      try {
+        var t = document.createElement("textarea");
+        t.value = text;
+        t.setAttribute("readonly", "");
+        t.style.position = "fixed";
+        t.style.opacity = "0";
+        document.body.appendChild(t);
+        t.select();
+        var ok = document.execCommand("copy");
+        document.body.removeChild(t);
+        done(ok);
+      } catch (e) { done(false); }
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () { done(true); }, old);
+    } else {
+      old();
+    }
+  }
+
   // ticket P: "did you get what you needed?"
   function watch(task) {   // the result is there: the question comes after LOOK_SECS seconds on the screen
     if (!FB || !askEl || lookTimer || asking) return;
@@ -208,15 +380,17 @@
       var more = FB.more, price = task && DATA.tasks[task] && DATA.tasks[task].regular;
       if (word !== "yes") {
         line(FB.why_question, FB.why, function (why) { tell({ why: why }); thanks(); }, true);
-      } else if (more && price) {   // only while the price question is switched on (tasks.json feedback.ask_price)
+      } else if (more && price) {   // a further line after a yes, when the page data holds one
         line(more.question.replace("{price}", price), more.words, function (w) {
           var f = {};
           f[more.field] = w;
           tell(f);
           thanks();
+          shareLine(task);
         }, true);
       } else {
         thanks();
+        shareLine(task);
       }
     }, false);
   }

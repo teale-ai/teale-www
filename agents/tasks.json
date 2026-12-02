@@ -217,8 +217,8 @@
     "regular": "5.00",
     "note": "Free during the promotion."
    },
-   "typical_secs": 10,
-   "typical": "10 seconds from the start of the work to the finished file (median of 18 test runs)",
+   "typical_secs": 9,
+   "typical": "9 seconds from the start of the work to the finished file (median of 21 test runs)",
    "page": "https://teale.com/bank-statement-to-excel/",
    "instructions": "https://teale.com/agents/bank-statement-to-excel.txt",
    "examples": [

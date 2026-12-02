@@ -11,7 +11,10 @@
    given to seen.js for its summary: the file dialog opened or files dragged over (box), the files held, the first
    file's kind by its first bytes, the largest file's size, the seconds to the first file, what was done with the
    request box (typed, an example pressed), whether an email is in its field, start pressed, the last thing that
-   stopped the person (a check here, the API's refusal, a broken upload), and how it ended. */
+   stopped the person (a check here, the API's refusal, a broken upload), and how it ended.
+   The price door (ticket Q): a door page's drop box (data-door) is a task's with the form field door=1, so the job waits
+   for its pay press on the job page; while the door is switched on (seen.js visit()) a door page's hand-in also carries
+   the visit's from (and ad when the visit was paid), a task page's only when its visit was paid. */
 (function () {
   "use strict";
   var API = document.body.getAttribute("data-api");
@@ -186,6 +189,12 @@
         if (t) fd.append("task", t.slug);
         if (t && TEST_KEY) fd.append("test_key", TEST_KEY);   // before the files: the API reads it first
         if (t && seen.device) fd.append("device", seen.device);   // phone, tablet or desktop (ticket O)
+        var visit = t && seen.visit ? seen.visit() : null;        // ticket Q: only while the door is switched on
+        if (t && form.getAttribute("data-door")) fd.append("door", "1");
+        if (visit && (visit.ad || form.getAttribute("data-door"))) {
+          fd.append("from", visit.from);
+          if (visit.ad) fd.append("ad", visit.ad);
+        }
         fd.append("instruction", instruction.value.trim());
         fd.append("email", (email.value || "").trim());
         files.forEach(function (f) { fd.append("file", f, f.name); });
