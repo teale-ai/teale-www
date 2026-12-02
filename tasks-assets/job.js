@@ -1,6 +1,9 @@
 /* The job page: reads the job id from the address's fragment (never sent to this site's server), asks the API how
    the job is doing, and shows the finished files: a download button for each, pictures also on the page. A lost
-   connection is said plainly and tried again. Nothing is stored in the browser. */
+   connection is said plainly and tried again. Nothing is stored in the browser.
+   The visit count (ticket O, seen.js): open once, after the first answer about the job (with its task and its state
+   as one word), and download when a download button is pressed (with the file's number). The page's own pictures
+   carry the mark ?shown=1, so the API can tell a picture shown from a file taken; the buttons do not. */
 (function () {
   "use strict";
   var API = document.body.getAttribute("data-api");
@@ -19,6 +22,18 @@
   var misses = 0;
   var shown = "";
   var PICTURES = { "image/jpeg": 1, "image/png": 1, "image/webp": 1 };
+  var seen = window.tealeSeen || function () {};
+  var opened = false, ours = false;   // ours: one of our test jobs (the API says test: true)
+  var WORD = { awaiting_payment: "waiting", received: "waiting", working: "working", done: "done",
+               needs_info: "needs_info", failed: "failed" };   // anything else, and no job at all: gone
+
+  function counted(task, state) {   // the open of this page load, once
+    if (opened) return;
+    opened = true;
+    var f = { step: "open", state: WORD[state] || "gone", test: ours };
+    if (task && DATA.tasks[task]) f.task = task;
+    seen(f);
+  }
 
   function net(text) { netEl.textContent = text || ""; netEl.className = "status" + (text ? " bad" : ""); }
   function end(state, msg) {
@@ -30,9 +45,9 @@
   function size(n) {
     return n >= 1048576 ? (n / 1048576).toFixed(1) + " MB" : Math.max(1, Math.round(n / 1024)) + " KB";
   }
-  if (!/^[A-Za-z0-9_-]{32,64}$/.test(id)) { end(SENT.bad_link); return; }
+  if (!/^[A-Za-z0-9_-]{32,64}$/.test(id)) { end(SENT.bad_link); counted(null, "gone"); return; }
 
-  function files(list) {
+  function files(list, task) {
     var key = list.map(function (r) { return r.url; }).join("|");
     if (key === shown) return;
     shown = key;
@@ -45,10 +60,13 @@
       a.className = "btn btn-primary";
       a.href = r.url;
       a.textContent = "Download " + r.name + " (" + size(r.bytes || 0) + ")";
+      a.addEventListener("click", function () {
+        if (task && r.n >= 1 && r.n <= 9) seen({ step: "download", task: task, n: String(r.n), test: ours });
+      });
       div.appendChild(a);
       if (PICTURES[r.type]) {
         var img = document.createElement("img");
-        img.src = r.url;
+        img.src = r.url + "?shown=1";   // the page's own picture: never counted as taken
         img.alt = "Your finished file " + r.n;
         img.loading = "lazy";
         div.appendChild(img);
@@ -87,7 +105,7 @@
     }
     if (j.state === "done") {
       end(ST.done, j.message && j.message !== ST.done ? j.message : "");
-      files(j.results || []);
+      files(j.results || [], DATA.tasks[j.task] ? j.task : null);
       return true;
     }
     if (j.state === "needs_info" || j.state === "failed") {
@@ -112,12 +130,16 @@
       if (xhr.status === 200 && j && j.ok) {
         misses = 0;
         net("");
-        if (!render(j)) next();
+        ours = j.test === true;
+        var more = !render(j);
+        counted(j.task, j.state);
+        if (more) next();
         return;
       }
       if (j && j.error && xhr.status < 500) {
         net("");
         end(SENT.refusals[j.error] || j.message || SENT.refusals.other);
+        counted(null, "gone");
         return;
       }
       miss();

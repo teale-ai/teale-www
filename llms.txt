@@ -74,7 +74,7 @@ The page of all tasks (https://teale.com/tasks/) has an open drop box for any ot
 ## Good to know
 
 - What does it cost? Nothing right now. The regular price is $5, and while this promotion runs we do every job for free: no card, no account. When the promotion ends, the price stands on this page before you send a file. A job you have already sent stays free.
-- What happens to my files? Everything is done by software on our own machines; your files are not sent to any outside AI service. Your files and the results are deleted after 7 days, and your private link is the only way to them.
+- What happens to my files? Everything is done by software on our own machines; your files are not sent to any outside AI service. Your files and the results are deleted after 7 days, and your private link is the only way to them. We count visits and clicks to make these pages better, without cookies and without anything that says who you are.
 - Is there a limit? Yes, so that everyone gets a turn: two jobs in line at a time, three an hour, ten a day.
 - Files up to 25 MB each; no account and no password needed.
 - Recently completed jobs: https://teale.com/history/

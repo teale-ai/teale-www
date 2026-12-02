@@ -3,7 +3,10 @@
    checks everything again, this only saves people a wasted upload. Nothing is stored in the browser.
    Our own test runs: a task page opened with ?t=<key> sends the key along as the form field test_key, before the
    files. It is read once and dropped from the address bar at once; it is never stored and never put on a link. No
-   other use is made of the address's query. */
+   other use is made of the address's query.
+   The visit count (ticket O, seen.js): the first files taken in a page load, and each of the browser's own refusals
+   once a page load, are counted through window.tealeSeen; a task page's upload also carries the device word. When
+   seen.js is not there, nothing of this happens and the page works the same. */
 (function () {
   "use strict";
   var API = document.body.getAttribute("data-api");
@@ -11,6 +14,7 @@
   var SENT = DATA.sent;
   var MAX_BYTES = DATA.max_file_mb * 1024 * 1024;
   var TEST_KEY = null;
+  var seen = window.tealeSeen || function () {};
   if (document.querySelector("form.drop[data-kind=task]") && location.search) {
     try {
       var query = new URLSearchParams(location.search);
@@ -65,7 +69,14 @@
     var instruction = form.querySelector("textarea");
     var email = form.querySelector("input[type=email]");
     var files = [];
+    var counted = {};   // the steps of this page load already counted: files once, each refusal once
 
+    function count(step, why) {
+      var key = step + (why ? " " + why : "");
+      if (counted[key]) return;
+      counted[key] = true;
+      seen(why ? { step: step, why: why } : { step: step });
+    }
     function say(text, cls) {
       statusEl.textContent = text || "";
       statusEl.className = "status" + (cls ? " " + cls : "");
@@ -86,17 +97,21 @@
         li.appendChild(nm); li.appendChild(sz); chosen.appendChild(li);
       });
     }
+    function refuse(code) {   // one of the browser's own checks stops the person: said, and counted once
+      say(code === "empty_file" ? SENT.refusals.empty_file : refusal(code), "bad");
+      count("refused", code);
+    }
     function check(list) {
-      if (!list.length) { say(refusal("no_file"), "bad"); return Promise.resolve(false); }
-      if (list.length > rules.max) { say(refusal("too_many"), "bad"); return Promise.resolve(false); }
+      if (!list.length) { refuse("no_file"); return Promise.resolve(false); }
+      if (list.length > rules.max) { refuse("too_many"); return Promise.resolve(false); }
       for (var i = 0; i < list.length; i++) {
-        if (list[i].size > MAX_BYTES) { say(refusal("too_big"), "bad"); return Promise.resolve(false); }
-        if (list[i].size === 0) { say(SENT.refusals.empty_file, "bad"); return Promise.resolve(false); }
+        if (list[i].size > MAX_BYTES) { refuse("too_big"); return Promise.resolve(false); }
+        if (list[i].size === 0) { refuse("empty_file"); return Promise.resolve(false); }
       }
       return Promise.all(list.map(headOf)).then(function (heads) {
         for (var i = 0; i < heads.length; i++) {
           var k = sniff(heads[i]);
-          if (!k || rules.accept.indexOf(k) < 0) { say(refusal("wrong_type"), "bad"); return false; }
+          if (!k || rules.accept.indexOf(k) < 0) { refuse("wrong_type"); return false; }
         }
         return true;
       }, function () { return true; });
@@ -105,7 +120,7 @@
       files = Array.prototype.slice.call(list || []);
       show();
       say("");
-      if (files.length) check(files);
+      if (files.length) { count("files"); check(files); }
     }
 
     input.addEventListener("change", function () { take(input.files); });
@@ -131,13 +146,14 @@
 
     form.addEventListener("submit", function (e) {
       e.preventDefault();
-      if (!instruction.value.trim()) { say(refusal("no_instruction"), "bad"); instruction.focus(); return; }
-      if (kind === "ask" && !email.value.trim()) { say(refusal("no_email"), "bad"); email.focus(); return; }
+      if (!instruction.value.trim()) { refuse("no_instruction"); instruction.focus(); return; }
+      if (kind === "ask" && !email.value.trim()) { refuse("no_email"); email.focus(); return; }
       check(files).then(function (ok) {
         if (!ok) return;
         var fd = new FormData();
         if (t) fd.append("task", t.slug);
         if (t && TEST_KEY) fd.append("test_key", TEST_KEY);   // before the files: the API reads it first
+        if (t && seen.device) fd.append("device", seen.device);   // phone, tablet or desktop (ticket O)
         fd.append("instruction", instruction.value.trim());
         fd.append("email", (email.value || "").trim());
         files.forEach(function (f) { fd.append("file", f, f.name); });
