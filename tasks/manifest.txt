@@ -2,24 +2,24 @@
 # One line per file: its git blob id, two spaces, its path. A file that is not listed here is not ours.
 # Written by the publishing tool with every update of these pages.
 bd7c4929b256916068d239e405e29868fce00b98  a3403e13d4fd0b4a5e3a5806a2c3f147.txt
-8a80f7e9bb934f4ef5aa3c09b2826af7a490ada9  agents/bank-statement-to-excel.txt
+eb4165b059b8d9f8de7bc532d5595baabc814ab3  agents/bank-statement-to-excel.txt
 8365f83d0442ec5b36be7926da2a5e58b38ba949  agents/colorize-photo.txt
 ec28b5050c2e580c3851878c16b0168eb6226776  agents/index.txt
 ff1d3f73bb64e1115b69628f8e8d866157525c8a  agents/remove-from-photo.txt
 eb29bb1ab2536ed9c65f39476da0f4ebba319e45  agents/restore-old-photo.txt
 0c8b5ca96d05295860ec5d6a041f610b4fca9db2  agents/scan-to-word.txt
-1b7aacba6c26e4083ae0aa286074ada5e9004975  agents/tasks.json
-7a7bbc7d97a3fb3277321dca163d26d73a0b06be  bank-statement-to-excel/index.html
+b2691d373793846115634c9db3edcddd5323b508  agents/tasks.json
+35c0fc1d5f121c62dcebf150ac8362c4e8d50ca1  bank-statement-to-excel/index.html
 cff378e2c86a7422905b235145f9b4ecc5cde0fa  colorize-photo/index.html
 d1659546852aa250854bb9c8e80e6e8a0afcb8ab  google4f2df85d324be29d.html
-0370c8954c5e51f362d89183ca588db6639379bc  history/index.html
-ab2c95a761022cf8959332eaf6ae89d3524e644d  job/index.html
-e039a2101831d2f151a1edab9c3b73f418a53019  llms.txt
+37530c255995fab84e1212d6d532a5d2409cfb8b  history/index.html
+93bb11bf2cdcf101da5d77a82acaf2fa06db6190  job/index.html
+337cffcaceb6069c584e559d05a83ca01129901d  llms.txt
 a4c14c7d7f46ae2708d733fe80e8af9b474c7dad  remove-from-photo/index.html
 e7ccbff5d5d8b53bf6586da2122ba629b1223c63  restore-old-photo/index.html
 9c95338777d3a27430655688fe67db7a498225ea  robots.txt
 8e4437aa082fa8cbd826bc02deb8d2829bcd8169  scan-to-word/index.html
-f1e18c6e09199e62d9a69c1e7b331e78e1f8fbae  sitemap.xml
+5acbf757089aa239e250ba5436b10a78fbe535c9  sitemap.xml
 50244c3a2c1d6a7390be0981b0189b915293389a  tasks-assets/app.js
 3b230bedd584d30d8b59db7b0b599f5e3aed9d3e  tasks-assets/job.js
 b834d3fa408a9990295929a8040ee72f0e8fde6a  tasks-assets/samples/restore-old-photo-after.jpg
@@ -31,4 +31,4 @@ a22a5eee5670ffa5dc675d97ae32ed9df9cc2999  tasks-assets/share/home.png
 0648b9267bef1beba2ea824d41f56a29dd59a42e  tasks-assets/share/restore-old-photo.png
 b398d59054d7f7413ab9da655f0f776a0c72daa5  tasks-assets/share/scan-to-word.png
 5e05566140cdd5f2a854d0199d23fc9290e0fe84  tasks-assets/style.css
-1bb84291b18100c22b52c7e945de66fac14d0632  tasks/index.html
+ba516e3fd0fc32b5ab359a6c89818692f6fc4640  tasks/index.html
