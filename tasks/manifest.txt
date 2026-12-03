@@ -2,29 +2,29 @@
 # One line per file: its git blob id, two spaces, its path. A file that is not listed here is not ours.
 # Written by the publishing tool with every update of these pages.
 bd7c4929b256916068d239e405e29868fce00b98  a3403e13d4fd0b4a5e3a5806a2c3f147.txt
-d6e78daded8dd43edeee66604f52b7b4ca6d4c30  agents/bank-statement-to-excel.txt
+a31a13d4d90e9c19ca19c1ebe4a484cc2227db3f  agents/bank-statement-to-excel.txt
 2032b8fc212c57e2c9be13300a06e1d413805549  agents/colorize-photo.txt
 c2dac4b68c0b97cd97896ee4a3e0a687ac11cd9f  agents/index.txt
 026255fe82061edfdef6bece88b80918206cf1a7  agents/remove-from-photo.txt
 d49f6d66ad3d4ce3388eb39762508f13f6c953d0  agents/restore-old-photo.txt
 5e2722c745c4c1134807debca9863cf267ca822f  agents/scan-to-word.txt
-f2a3c42484c37016d6d33db7712adea612c5f8eb  agents/tasks.json
-e5c76d7c93580e5b5fa9c2413518a5e4c6e81ae2  bank-statement-to-excel/index.html
+d52c8b6f066c5bcb8f07c1af111329800f644c29  agents/tasks.json
+df84f2d72d879874b74047827babe6b01ed26413  bank-statement-to-excel/index.html
 3f333812e41d59ab74ce7109b0aaab20dbe3c84b  colorize-photo/index.html
-a3dc31e0fa9a8c60c5150cb11f711549ce91caa8  go/bank-statement-to-excel/index.html
+0f22c9571ed53c247deab0a12b2bdd8255d88b6c  go/bank-statement-to-excel/index.html
 847d8a6f0f7839efbf2b95bf0875f366ab15ec14  go/colorize-photo/index.html
 b65753adda25ff927d85e848608fb1338f39694c  go/remove-from-photo/index.html
 46c52cc2ab8528ff11fad050d2fe0c1d65c7584a  go/restore-old-photo/index.html
 690f210c5f2157ccda0e5bd102870b3dfe452350  go/scan-to-word/index.html
 d1659546852aa250854bb9c8e80e6e8a0afcb8ab  google4f2df85d324be29d.html
-03093dd095aace67a065a6fca7b13a573e773c63  history/index.html
-cf1ef12d794746041461c029b9e0b4e7973ee1d1  job/index.html
-66c104e9c4a4c764e2b22925923e42c67f322069  llms.txt
+eaaaa0f9d46cedaa1dd9b4dc8d5196a7b29b527c  history/index.html
+e84c3153d95208e6dfff677aaba4f42f006fccf9  job/index.html
+3f48e330715b1772c9a8fcfe8f4eb01592e65abf  llms.txt
 1c30c4b96059efb062265cd768f528a83d7ee0fc  remove-from-photo/index.html
 11b4706a3388ee4afa83d0171d69718453da81ba  restore-old-photo/index.html
 9c95338777d3a27430655688fe67db7a498225ea  robots.txt
 cb8f144f94b1bab4ef1fc009b818aedf5e2eb6e4  scan-to-word/index.html
-935e5f242735957826863144e881e8de429c5ffa  sitemap.xml
+5df684028a76780232f0c48485ecfbf8c6097d48  sitemap.xml
 09e91bb0a9099894b18dff63cac4349a610740b0  tasks-assets/app.js
 8a743dbda1a8fa7021068b970ee253a080c4e0a4  tasks-assets/job.js
 b834d3fa408a9990295929a8040ee72f0e8fde6a  tasks-assets/samples/restore-old-photo-after.jpg
@@ -37,4 +37,4 @@ a22a5eee5670ffa5dc675d97ae32ed9df9cc2999  tasks-assets/share/home.png
 0648b9267bef1beba2ea824d41f56a29dd59a42e  tasks-assets/share/restore-old-photo.png
 b398d59054d7f7413ab9da655f0f776a0c72daa5  tasks-assets/share/scan-to-word.png
 9b4c37d282dbcf03ff4c93b93349c310026029c7  tasks-assets/style.css
-120729b1ff83e40a6a937cbc12f49c488fff9e31  tasks/index.html
+081088528ef8d81bbdad638416ccb818725ebffe  tasks/index.html
