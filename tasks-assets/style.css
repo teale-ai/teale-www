@@ -93,17 +93,50 @@ s { color: var(--muted); }
 @media (hover: none) and (pointer: coarse) { .zone-fine { display: none; } .zone-touch { display: block; } }
 .pick { text-decoration: underline; }
 .zone-hint { color: var(--muted); font-size: .85rem; margin: 0; }
+/* ticket M: a row per file held (a small picture or an icon, the name, the size, the remove button) and the zone's
+   refusal, above the file input that covers the zone, so their buttons and links can be pressed */
 .chosen { list-style: none; text-align: left; font-size: .85rem; }
 .chosen:not(:empty) { margin-top: .6rem; }
-.chosen li { display: flex; justify-content: space-between; gap: .75rem; color: var(--muted); }
-.chosen .nm { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.chosen, .zone-say { position: relative; z-index: 1; }
+.chosen li { display: flex; align-items: center; gap: .75rem; color: var(--muted); }
+.chosen li + li { margin-top: .5rem; }
+.chosen .nm { flex: 1 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .chosen .sz { flex: none; }
+.pic { flex: none; display: flex; align-items: center; justify-content: center; width: 72px; height: 72px; }
+.pic img { display: block; max-width: 72px; max-height: 72px; width: auto; height: auto; border: 1px solid var(--dim); }
+.icon::before { content: ""; display: block; border: 2px solid var(--muted); border-radius: 2px; }
+.icon-page::before {        /* a page with three lines */
+  width: 36px; height: 48px;
+  background: linear-gradient(var(--muted), var(--muted)) 7px 12px / 18px 2px no-repeat,
+              linear-gradient(var(--muted), var(--muted)) 7px 20px / 18px 2px no-repeat,
+              linear-gradient(var(--muted), var(--muted)) 7px 28px / 12px 2px no-repeat;
+}
+.icon-picture::before {     /* a picture: a sun over a hill */
+  width: 48px; height: 36px;
+  background: radial-gradient(circle at 72% 30%, var(--muted) 0 4px, transparent 5px),
+              linear-gradient(to top right, var(--muted) 50%, transparent 51%) left bottom / 65% 60% no-repeat;
+}
+.remove {
+  flex: none; font: inherit; font-size: .85rem; color: var(--teal); background: transparent; border: 1px solid var(--dim);
+  padding: .35rem .75rem; min-height: 2.25rem; cursor: pointer;
+}
+.remove:hover { border-color: var(--teal); }
+/* a refusal said where it happens (in the zone, at its field); empty, it takes no room, never display: none, so its
+   aria-live is heard */
+.say { color: var(--bad); font-size: .9rem; margin: .5rem 0 0; }
+.say:empty { margin: 0; }
+.say a { color: var(--bad); }
+.file-line { color: var(--muted); font-size: .85rem; margin: .5rem 0 0; }
+.pick-lead { color: var(--muted); font-size: .85rem; margin: .6rem 0 .4rem; }
+.drop .examples { margin-bottom: .5rem; }
+.usual { color: var(--muted); font-size: .85rem; margin: 0; }
 textarea, input[type=email] {
   display: block; width: 100%; font: inherit; font-size: .95rem; color: var(--teal); background: var(--codebg);
   border: 1px solid var(--dim); border-radius: 4px; padding: .6rem .75rem;
 }
 textarea { resize: vertical; min-height: 5.5rem; }
 textarea:focus, input[type=email]:focus { outline: 2px solid var(--teal); outline-offset: 1px; border-color: var(--teal); }
+textarea[aria-invalid=true], input[aria-invalid=true] { border-color: var(--bad); }
 ::placeholder { color: var(--muted); opacity: .75; }
 .send-row { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1.25rem; margin-top: 1.25rem; }
 .price-beside { margin: 0; color: var(--muted); font-size: .85rem; flex: 1 1 14rem; }

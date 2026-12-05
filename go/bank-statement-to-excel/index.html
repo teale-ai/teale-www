@@ -10,7 +10,7 @@
 
 <meta name="theme-color" content="#0f172a">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="/tasks-assets/style.css?v=433baf4e91">
+<link rel="stylesheet" href="/tasks-assets/style.css?v=5c749410cb">
 <meta name="referrer" content="no-referrer">
 </head>
 <body data-api="https://tailor96s-mac-studio.tail3e51ae.ts.net/dp">
@@ -26,16 +26,27 @@
 <form class="drop" id="drop" data-kind="task" data-task="bank-statement-to-excel" data-door="1" data-block="drop" novalidate>
   <label class="lbl lbl-first" for="file">Your file</label>
   <div class="zone">
-    <input type="file" id="file" name="file" multiple accept=".pdf,application/pdf" aria-describedby="drop-hint">
+    <input type="file" id="file" name="file" multiple accept=".pdf,application/pdf" aria-describedby="drop-hint drop-line">
     <p class="zone-main zone-fine" aria-hidden="true"><strong>Drop your file here</strong> or <span class="pick">choose a file</span></p>
     <p class="zone-main zone-touch" aria-hidden="true"><span class="pick">Tap to choose a file</span></p>
     <p class="zone-hint" id="drop-hint">PDF, up to 3 files, 25 MB each</p>
     <ul class="chosen"></ul>
+    <p class="say zone-say" aria-live="polite"></p>
   </div>
+  <p class="file-line" id="drop-line">Your file stays on our own machines, is not sent to any outside AI service, and is deleted after 7 days.</p>
   <label class="lbl" for="instruction">What do you want?</label>
-  <textarea id="instruction" name="instruction" rows="3" maxlength="1000" required placeholder="For example: All transactions from these three statements in one file."></textarea>
+  <textarea id="instruction" name="instruction" rows="3" maxlength="1000" placeholder="For example: All transactions from these three statements in one file."></textarea>
+  <p class="say field-say" aria-live="polite"></p>
+  <p class="pick-lead" id="pick-lead">Or pick one:</p>
+  <ul class="examples" aria-labelledby="pick-lead">
+    <li><button type="button" class="example" data-text="All transactions from these three statements in one file.">All transactions from these three statements in one file.</button></li>
+    <li><button type="button" class="example" data-text="Just the deposits, please.">Just the deposits, please.</button></li>
+    <li><button type="button" class="example" data-text="Split money in and money out into separate columns.">Split money in and money out into separate columns.</button></li>
+  </ul>
+  <p class="usual" data-text="All transactions in one file.">Or leave it empty and we do the usual: “All transactions in one file.”</p>
   <label class="lbl" for="email">Email <span class="opt">(optional, in case we need to reach you about this file)</span></label>
   <input type="email" id="email" name="email" autocomplete="email">
+  <p class="say field-say" aria-live="polite"></p>
   <div class="send-row">
     <button type="submit" class="btn btn-primary">Continue to pay</button>
     <p class="price-beside">$5 per job, flat.</p>
@@ -87,7 +98,7 @@
   <p>Software on our own machines does the work. Files are deleted after 7 days. No account needed.</p>
   <p>&copy; 2026 Teale</p>
 </footer>
-<script type="application/json" id="dp-tasks">{"max_file_mb":25,"keep_days":7,"kind_names":{"jpeg":"JPEG","png":"PNG","webp":"WebP","heic":"HEIC","pdf":"PDF","docx":"Word (.docx)"},"sent":{"refusals":{"origin":"This page cannot send files to us. Please use the page on our own site.","bad_form":"Something went wrong with the upload. Please try again.","bad_task":"This task is not available any more. Please choose one from the list of all tasks.","no_instruction":"Please write one sentence about what you want.","instruction_too_long":"Please keep your request under 1,000 characters.","bad_email":"That email address does not look right. You can also leave it empty.","bad_email_ask":"That email address does not look right.","no_email":"Please leave your email, so we can write back.","no_file":"Please add a file.","too_many":"Please send at most {n} files for this task.","too_many_one":"Please send one file for this task.","too_big":"Each file can be at most 25 MB.","body_too_big":"That is more than we can take at once: at most 3 files of 25 MB each.","wrong_type":"We cannot take that kind of file here. We take {kinds}.","empty_file":"One of the files is empty.","busy_hour":"We are getting more files than we can handle right now. Please try again in an hour.","limit_day":"Today's jobs are used up. Please come back tomorrow.","limit_source":"You have sent a lot of files in the last hour. Please try again a little later.","busy_source":"You already have two jobs in line. Please wait for one to finish, then send the next.","limit_day_source":"That is today's limit of 10 jobs. Please come back tomorrow.","queue_full":"We are busy with other files right now. Please try again in a little while.","storage_full":"We are busy with other files right now. Please try again in a little while.","busy_uploads":"We are taking in other files right now. Please try again in a minute.","busy_unpaid":"We are busy with other files right now. Please try again in a little while.","timeout":"The upload took too long. Please try again, perhaps on a faster connection.","store_failed":"Something went wrong on our side. Please try again in a few minutes.","not_found":"We cannot find this job. A job is removed after 7 days at the latest.","not_ready":"This file is not ready yet.","wrong_code":"That code is not right.","other":"Something went wrong. Please try again in a few minutes."},"uploading":"Sending…","uploaded":"Sent. Opening your job page…","upload_lost":"The connection broke off before your file was in. Please check your connection and try again."},"tasks":{"bank-statement-to-excel":{"slug":"bank-statement-to-excel","h1":"Convert a bank statement PDF to Excel","card":"Bank statement to Excel","accept":["pdf"],"accept_attr":".pdf,application/pdf","max_files":3,"typical":"10 seconds from the start of the work to the finished file (median of 24 test runs)"}}}</script>
-<script src="/tasks-assets/seen.js?v=e7449960cd" data-page="go:bank-statement-to-excel" defer></script><script src="/tasks-assets/app.js?v=68bdf97bff" defer></script>
+<script type="application/json" id="dp-tasks">{"max_file_mb":25,"keep_days":7,"kind_names":{"jpeg":"JPEG","png":"PNG","webp":"WebP","heic":"HEIC","pdf":"PDF","docx":"Word (.docx)"},"sent":{"refusals":{"origin":"This page cannot send files to us. Please use the page on our own site.","bad_form":"Something went wrong with the upload. Please try again.","bad_task":"This task is not available any more. Please choose one from the list of all tasks.","no_instruction":"Please write one sentence about what you want.","instruction_too_long":"Please keep your request under 1,000 characters.","bad_email":"That email address does not look right. You can also leave it empty.","bad_email_ask":"That email address does not look right.","no_email":"Please leave your email, so we can write back.","no_file":"Please add a file.","too_many":"Please send at most {n} files for this task.","too_many_one":"Please send one file for this task.","too_big":"Each file can be at most 25 MB.","body_too_big":"That is more than we can take at once: at most 3 files of 25 MB each.","wrong_type":"We cannot take that kind of file here. We take {kinds}.","empty_file":"One of the files is empty.","busy_hour":"We are getting more files than we can handle right now. Please try again in an hour.","limit_day":"Today's jobs are used up. Please come back tomorrow.","limit_source":"You have sent a lot of files in the last hour. Please try again a little later.","busy_source":"You already have two jobs in line. Please wait for one to finish, then send the next.","limit_day_source":"That is today's limit of 10 jobs. Please come back tomorrow.","queue_full":"We are busy with other files right now. Please try again in a little while.","storage_full":"We are busy with other files right now. Please try again in a little while.","busy_uploads":"We are taking in other files right now. Please try again in a minute.","busy_unpaid":"We are busy with other files right now. Please try again in a little while.","timeout":"The upload took too long. Please try again, perhaps on a faster connection.","store_failed":"Something went wrong on our side. Please try again in a few minutes.","not_found":"We cannot find this job. A job is removed after 7 days at the latest.","not_ready":"This file is not ready yet.","wrong_code":"That code is not right.","other":"Something went wrong. Please try again in a few minutes."},"uploading":"Sending…","uploaded":"Sent. Opening your job page…","upload_lost":"The connection broke off before your file was in. Please check your connection and try again."},"tasks":{"bank-statement-to-excel":{"slug":"bank-statement-to-excel","h1":"Convert a bank statement PDF to Excel","card":"Bank statement to Excel","accept":["pdf"],"accept_attr":".pdf,application/pdf","max_files":3,"typical":"10 seconds from the start of the work to the finished file (median of 24 test runs)"}},"box":{"remove":"Remove"}}</script>
+<script src="/tasks-assets/seen.js?v=f18530be41" data-page="go:bank-statement-to-excel" defer></script><script src="/tasks-assets/app.js?v=f3b59a7d3e" defer></script>
 </body>
 </html>

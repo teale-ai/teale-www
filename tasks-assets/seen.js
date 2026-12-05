@@ -32,11 +32,19 @@
    the browser) and ad, the slot of its ad (a01 to a40, or none); a visit that was not paid has no ad at all. Both go
    with the open, the summary and (app.js, through visit()) the hand-in. The job page of a door job says door, and the
    share buttons are counted (step share, job.js).
+   The drop box (ticket M): the summary's request gets one more word, usual (the page wrote the task's usual request
+   into the empty box at the start press and sent it). A task page now tells our own pages that a visit came from it
+   (app.js sets its referrer policy to same-origin once the test key is gone and the address holds no query; outside
+   sites still get nothing): from() reads only whether the earlier page was ours, from its host and the first part of
+   its path, which on teale.com names one of our task pages when it is in TASKS (the build writes the list as it
+   publishes this script). The address itself never leaves the browser.
    In node (the tests) only the pure functions and the fixed lists are given out. */
 (function () {
   "use strict";
   var TEALE = ["teale.com", "www.teale.com"];
-  var OURS = ["tasks", "history", "job"];   // our pages on teale.com that can send a referrer (a task page sends none)
+  var OURS = ["tasks", "history", "job"];   // our pages on teale.com that can send a referrer, besides the task pages
+  // ticket M: the task pages' first path part (build.py writes the list of tasks.json as it publishes this script)
+  var TASKS = ["bank-statement-to-excel", "restore-old-photo", "remove-from-photo", "colorize-photo", "scan-to-word"];
   var WORDS = ["google", "bing", "duckduckgo", "yahoo", "brave", "chatgpt", "perplexity", "claude", "gemini",
                "copilot"];
   var ENGINES = [   // [word, the host or the end of it]; the first that fits wins, so gemini comes before google
@@ -90,8 +98,9 @@
   }
 
   // where a visit came from, as one word: from the HOST of the referring address (and on our own hosts the first
-  // part of its path), or from utm_source when there is no referring address; here is this page's own host
-  function from(referrer, search, here) {
+  // part of its path), or from utm_source when there is no referring address; here is this page's own host, tasks the
+  // task pages' first path part (ticket M; TASKS when not given)
+  function from(referrer, search, here, tasks) {
     var host = "", path = "";
     var m = /^https?:\/\/([^\/?#:]+)(?::\d+)?([^?#]*)/i.exec(referrer || "");
     if (m) { host = m[1].toLowerCase(); path = m[2]; }
@@ -109,7 +118,7 @@
     var teale = TEALE.indexOf(host) >= 0;
     if (teale || host === String(here || "").toLowerCase()) {
       if (first === "job") return "job";
-      if (teale && OURS.indexOf(first) < 0) return "teale";
+      if (teale && OURS.indexOf(first) < 0 && (tasks || TASKS).indexOf(first) < 0) return "teale";
       return "own";
     }
     return engine(host) || "other";
@@ -154,7 +163,8 @@
   // the summary of a page with a drop box, from what the page holds: s.from, s.secs (seconds visible), s.depth (the
   // word of the last block read), and app.js's: s.box, s.files (how many held), s.kind (the first file's, by its first
   // bytes), s.size (the largest file's bytes), s.first (seconds from the open to the first file, or null), s.typed,
-  // s.example (the number of the example pressed last, or 0), s.email, s.pressed, s.stop, s.sending, s.sent
+  // s.example (the number of the example pressed last, or 0), s.usual (ticket M: the usual request was written into
+  // the empty box and sent, and the box not changed since), s.email, s.pressed, s.stop, s.sending, s.sent
   function dropSummary(s) {
     var held = s.files || 0;
     var out = {
@@ -163,7 +173,7 @@
       file_kind: !held ? "none" : KINDS.indexOf(s.kind) >= 0 ? s.kind : "other",
       size: held ? size(s.size) : "none",
       first: typeof s.first === "number" ? range(s.first) : "none",
-      request: s.typed ? (s.example ? "both" : "typed") : s.example ? "example" : "none",
+      request: s.usual ? "usual" : s.typed ? (s.example ? "both" : "typed") : s.example ? "example" : "none",
       example: s.example >= 1 && s.example <= 3 ? String(s.example) : "none",
       email: !!s.email, pressed: !!s.pressed,
       stop: !s.stop ? "none" : STOPS.indexOf(s.stop) >= 0 ? s.stop : "other",
@@ -203,7 +213,7 @@
   if (typeof module === "object" && module.exports) {   // node: the tests of the pure functions and the lists
     module.exports = { device: device, from: from, range: range, size: size, dropSummary: dropSummary,
                        jobSummary: jobSummary, replaceBody: replaceBody, inView: inView, SECS: SECS, KINDS: KINDS,
-                       STOPS: STOPS, paid: paid, ADS_FROM: ADS_FROM, ADS: ADS };
+                       STOPS: STOPS, paid: paid, ADS_FROM: ADS_FROM, ADS: ADS, TASKS: TASKS };
     return;
   }
 
