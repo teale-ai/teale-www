@@ -217,8 +217,8 @@
     "regular": "5.00",
     "note": "Free during the promotion."
    },
-   "typical_secs": 9,
-   "typical": "9 seconds from the start of the work to the finished file (median of 22 test runs)",
+   "typical_secs": 10,
+   "typical": "10 seconds from the start of the work to the finished file (median of 24 test runs)",
    "page": "https://teale.com/bank-statement-to-excel/",
    "instructions": "https://teale.com/agents/bank-statement-to-excel.txt",
    "examples": [
@@ -368,8 +368,8 @@
     "regular": "5.00",
     "note": "Free during the promotion."
    },
-   "typical_secs": 11,
-   "typical": "11 seconds from the start of the work to the finished file (median of 9 test runs)",
+   "typical_secs": 12,
+   "typical": "12 seconds from the start of the work to the finished file (median of 11 test runs)",
    "page": "https://teale.com/scan-to-word/",
    "instructions": "https://teale.com/agents/scan-to-word.txt",
    "examples": [
