@@ -53,7 +53,7 @@ Agents can hand in the same jobs over plain HTTP for their person: https://teale
 - You drop: One black-and-white photo: JPEG, PNG, WebP or HEIC.
 - You get: The photo in natural colours.
 - Regular price: ~~$5~~ Free during the promotion.
-- Typical time: 4 min 16 s from the start of the work to the finished file (median of 7 test runs)
+- Typical time: 4 min 16 s from the start of the work to the finished file (median of 8 test runs)
 - Limits: Colours are a likely guess, not a record of the real ones, unless you name them. A photo that is already in colour is not changed: we tell you instead. It adds colour only. For scratches, tears and fading, use the old photo restoration task first. One photo per job.
 
 ### Convert a scanned PDF or handwriting to Word
