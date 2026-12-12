@@ -11,7 +11,7 @@
    over it, never moving it) asks it with three buttons, then the reasons as buttons after partly or no, then a short
    thank-you; never for a job that ended needs_info or failed. The answer goes to the job's own address
    (POST /jobs/<id>/feedback), silently, and belongs to the job only. Its words come from the page data (tasks.json
-   feedback), and so does any further line after a yes that the data holds.
+   feedback).
    The price door (ticket Q; its words, the pay step's and the share line's, are in the page data only while the door
    is switched on): a door job (the API says door: true) waiting for its pay press shows what was handed in, its price
    (the job's own, from the API) and ONE button that leads to paying; pressing it calls the job's pay step with the
@@ -380,7 +380,7 @@
       var more = FB.more, price = task && DATA.tasks[task] && DATA.tasks[task].regular;
       if (word !== "yes") {
         line(FB.why_question, FB.why, function (why) { tell({ why: why }); thanks(); }, true);
-      } else if (more && price) {   // a further line after a yes, when the page data holds one
+      } else if (more && price) {
         line(more.question.replace("{price}", price), more.words, function (w) {
           var f = {};
           f[more.field] = w;

@@ -25,7 +25,27 @@
    .usual) the start press with an empty box writes that request into the box, so the person sees what is sent, and
    sends it. A task page tells our own pages that a visit came from it (referrer policy same-origin) only once the
    test key is gone and its address holds no query; outside sites get nothing from any page, a door page never
-   sends one. */
+   sends one.
+   The hand-in that survives (ticket R), on a task page and a door page (the open drop box is as it was): the email
+   field stands under the file line; with the switch email_required (page data box) on, an empty email is refused at
+   the press, at its field. At the press, after the page's own checks, the start call (POST /starts, a small JSON body
+   as text/plain, so no preflight: the task, the device word, the email, the files' bytes, the request's length and
+   never its words, the test key when there is one) keeps the email before the file goes; it waits at most START_MS
+   for the answer. Its bad_email is said at the email field and nothing is sent; any other end of it (a refusal, no
+   answer, an API without the call) and the file goes all the same, without a start id. With one, every try of the
+   press carries it as the form field start, before the files, so the API never makes two jobs of one press. A try that
+   ends in a network error (not the 15 minutes, not an answer of the API) is tried again by the page itself, with the
+   same files, request, email and start id, after a pause counted from the end of the broken try (PAUSE_SECOND before
+   the second try, PAUSE_THIRD before the third: a connection that blinks, wifi to the cell network, leaves onLine true,
+   and the tries must not all burn within a second; an online or visible event does not shorten it), then when the page
+   is visible and online, else the moment it is again: at most TRIES tries a press, never two of them in the air (the
+   next starts only once the earlier one has ended). A press that ended meanwhile (the page left for good) starts
+   nothing, and leaves the page usable should it live on: the button on, upload_lost said.
+   A try whose page came back to the front after it was hidden during the send, with the body not all sent, and that
+   then makes no progress for STALL_MS is stopped by the page and counts as broken; never one whose body is all sent.
+   Between two tries the status says box.again and the button stays off; after the last, upload_lost and the button,
+   as before. While a phone or a tablet sends, box.keep_open stands under the status. The summary's again (seen.js) is
+   how many tries the page made by itself for the last press. */
 (function () {
   "use strict";
   var API = document.body.getAttribute("data-api");
@@ -34,6 +54,9 @@
   var BOX = DATA.box || {};      // ticket M: the remove button's word; on a task page the wrong-kind line and its table
   var MAX_BYTES = DATA.max_file_mb * 1024 * 1024;
   var DRAWN = ["jpeg", "png", "webp", "heic"];   // the kinds a row shows as a small picture (HEIC where it can be drawn)
+  var START_MS = 4000, TRIES = 3, STALL_MS = 20000;   // ticket R: the start call's wait, tries a press, a frozen try
+  var PAUSE_SECOND = 2000, PAUSE_THIRD = 6000;        // the pause before the page's own second and third try
+  var START_RE = /^[A-Za-z0-9]{32}$/;
   var TEST_KEY = null;
   var seen = window.tealeSeen || function () {};
   var mine = document.querySelector("form.drop[data-kind=task]");
@@ -95,17 +118,31 @@
     var send = form.querySelector("button[type=submit]");
     var instruction = form.querySelector("textarea");
     var email = form.querySelector("input[type=email]");
-    var says = form.querySelectorAll(".field-say");          // the request box's place, then the email's
+    var says = form.querySelectorAll(".field-say");
+    // the request box's place and the email's: by their data-for (ticket R: on a task page the email stands first);
+    // the open drop box (and a page built before ticket R) has none: the request box's place first, then the email's
+    var sayReq = form.querySelector(".field-say[data-for=instruction]") || says[0];
+    var sayMail = form.querySelector(".field-say[data-for=email]") || says[1];
+    var keepEl = form.querySelector(".keep-open");          // ticket R: the line under the status while a phone sends
     var usualEl = form.querySelector(".usual");
     var usual = usualEl ? usualEl.getAttribute("data-text") : null;
     var more = t && !form.getAttribute("data-door") ? BOX.more : null;   // the task pages that take another kind
     var files = [];         // the files held: { file, kind (by its first bytes, null when not known), url (its picture) }
     var counted = {};   // the steps of this page load already counted: files once, each refusal once
     var st = fresh();       // what happened in this page load, for the visit summary (ticket P)
+    // ticket R: the press under way, from the press to its end: { start (its id or null), fields (what the press
+    // sends), tries, xhr (the try in the air, or null), waiting (for the page to be visible and online), hidden (the
+    // page was hidden while this try was in the air), all (its body is all sent), stall (the timer of a frozen try),
+    // pause (the timer of the pause before the next try), stopped (the page stopped this try) }. Never two presses,
+    // never two tries of one press in the air.
+    var press = null;
+    var tries = kind === "task" ? TRIES : 1;                 // the open drop box tries once, as before ticket R
+    var keepLine = kind === "task" && keepEl && BOX.keep_open && (seen.device === "phone" || seen.device === "tablet")
+      ? BOX.keep_open : "";
 
     function fresh() {
       return { box: false, first: null, typed: false, example: 0, usual: false, pressed: false, stop: null,
-               sending: false, sent: false };
+               sending: false, sent: false, again: 0 };
     }
     function given() {      // the drop box's own words for seen.js's summary
       var big = 0;
@@ -113,10 +150,17 @@
       return { box: st.box, files: files.length, kind: files.length ? files[0].kind : null,
                size: files.length ? big : null, first: st.first, typed: st.typed, example: st.example,
                usual: st.usual, email: !!(email && email.value.trim()), pressed: st.pressed, stop: st.stop,
-               sending: st.sending, sent: st.sent };
+               sending: st.sending, sent: st.sent, again: st.again };
     }
     if (seen.summary) seen.summary(given, "drop");
-    if (seen.renew) seen.renew(function () { counted = {}; st = fresh(); });   // a new page load, a new story
+    if (seen.renew) seen.renew(function () {   // a new page load, a new story (a press still under way goes on in it)
+      counted = {};
+      st = fresh();
+      if (press) {
+        st.pressed = st.sending = true;
+        st.again = Math.max(0, press.tries - 1);
+      }
+    });
 
     function count(step, why) {
       var key = step + (why ? " " + why : "");
@@ -261,16 +305,16 @@
     instruction.addEventListener("input", function () {   // typing (an example or the usual sets it quietly)
       st.typed = true;
       st.usual = false;
-      tell(says[0], "", instruction);
+      tell(sayReq, "", instruction);
     });
-    email.addEventListener("input", function () { tell(says[1], "", email); });
+    email.addEventListener("input", function () { tell(sayMail, "", email); });
     if (kind === "task") {
       Array.prototype.forEach.call(form.querySelectorAll(".example"), function (b, i) {
         b.addEventListener("click", function () {
           st.example = i + 1;
           st.usual = false;
           instruction.value = b.getAttribute("data-text");
-          tell(says[0], "", instruction);
+          tell(sayReq, "", instruction);
           instruction.focus();
         });
       });
@@ -278,75 +322,220 @@
     window.addEventListener("pagehide", function () { letGo(files); });
     window.addEventListener("pageshow", function (e) { if (e.persisted) show(); });   // the pictures, made again
 
-    form.addEventListener("submit", function (e) {
-      e.preventDefault();
-      st.pressed = true;
-      tell(says[0], "", instruction);
-      tell(says[1], "", email);
-      if (!instruction.value.trim() && !usual) {
-        tell(says[0], refuse("no_instruction"), instruction);
-        instruction.focus();
-        return;
+    // ---------- ticket R: the press, the start call and the tries ----------
+    function visible() { return document.visibilityState !== "hidden"; }
+    function online() { return !window.navigator || window.navigator.onLine !== false; }
+    function keep(on) { if (keepEl) keepEl.textContent = on ? keepLine : ""; }
+    function over(p) {        // the press has ended without a job: the button on again
+      if (p.stall) clearTimeout(p.stall);
+      if (p.pause) clearTimeout(p.pause);
+      p.stall = p.pause = null;
+      press = null;
+      st.sending = false;
+      send.disabled = false;
+      keep(false);
+    }
+    function begin(p) {       // the start call: the email kept before the file goes; it never stops a hand-in
+      var x = new XMLHttpRequest(), done = false;
+      function then(id) {
+        if (done || press !== p) return;
+        done = true;
+        p.start = id;
+        handIn(p);
       }
-      if (kind === "ask" && !email.value.trim()) { tell(says[1], refuse("no_email"), email); email.focus(); return; }
-      if (!files.length) { inZone([[refuse("no_file")]]); return; }
-      if (!instruction.value.trim()) {   // the usual request, written into the box so it is seen, and sent
-        instruction.value = usual;
-        st.usual = true;
+      try {
+        var body = { task: t.slug, email: p.fields.email, bytes: p.bytes, request_len: p.fields.instruction.length };
+        if (seen.device) body.device = seen.device;
+        if (TEST_KEY) body.test_key = TEST_KEY;
+        x.open("POST", API + "/starts");
+        x.timeout = START_MS;
+        x.onload = function () {
+          var data = null;
+          try { data = JSON.parse(x.responseText); } catch (err) { data = null; }
+          if (!done && press === p && x.status === 400 && data && data.error === "bad_email") {
+            done = true;       // said at the email field (without "you can leave it empty" while it is required)
+            over(p);
+            st.stop = "bad_email";
+            say("");
+            tell(sayMail, BOX.email_required === true ? SENT.refusals.bad_email_ask : refusal("bad_email"), email);
+            email.focus();
+            return;
+          }
+          then(x.status === 201 && data && data.ok && START_RE.test(String(data.start)) ? data.start : null);
+        };
+        x.onerror = x.ontimeout = x.onabort = function () { then(null); };
+        x.send(JSON.stringify(body));
+      } catch (err) { then(null); }
+    }
+    function handIn(p) {      // one try of the press, with what the press holds
+      if (press !== p) return;
+      if (!p.fd) {
+        var f = p.fields, fd = new FormData(), visit = f.visit;
+        if (t) fd.append("task", t.slug);
+        if (t && TEST_KEY) fd.append("test_key", TEST_KEY);   // before the files: the API reads it first
+        if (t && seen.device) fd.append("device", seen.device);   // phone, tablet or desktop (ticket O)
+        if (t && form.getAttribute("data-door")) fd.append("door", "1");
+        if (visit && (visit.ad || form.getAttribute("data-door"))) {
+          fd.append("from", visit.from);
+          if (visit.ad) fd.append("ad", visit.ad);
+        }
+        fd.append("instruction", f.instruction);
+        fd.append("email", f.email);
+        if (p.start) fd.append("start", p.start);              // ticket R: before the files, as the test key
+        f.files.forEach(function (h) { fd.append("file", h.file, h.file.name); });
+        p.fd = fd;
       }
-      inZone([]);
-      var fd = new FormData();
-      if (t) fd.append("task", t.slug);
-      if (t && TEST_KEY) fd.append("test_key", TEST_KEY);   // before the files: the API reads it first
-      if (t && seen.device) fd.append("device", seen.device);   // phone, tablet or desktop (ticket O)
-      var visit = t && seen.visit ? seen.visit() : null;        // ticket Q: only while the door is switched on
-      if (t && form.getAttribute("data-door")) fd.append("door", "1");
-      if (visit && (visit.ad || form.getAttribute("data-door"))) {
-        fd.append("from", visit.from);
-        if (visit.ad) fd.append("ad", visit.ad);
-      }
-      fd.append("instruction", instruction.value.trim());
-      fd.append("email", (email.value || "").trim());
-      files.forEach(function (h) { fd.append("file", h.file, h.file.name); });
       var xhr = new XMLHttpRequest();
+      p.xhr = xhr;
+      p.tries += 1;
+      p.all = p.stopped = false;
+      p.hidden = !visible();   // the first try may start hidden (the start call came back while the page was away)
+      st.again = p.tries - 1;  // the tries the page made by itself for this press
       xhr.open("POST", API + (kind === "task" ? "/jobs" : "/asks"));
       xhr.timeout = 900000;
-      send.disabled = true;
-      st.sending = true;
-      say(SENT.uploading);
       xhr.upload.onprogress = function (ev) {
-        if (ev.lengthComputable) say(SENT.uploading + " " + Math.floor(100 * ev.loaded / ev.total) + "%");
+        if (p.xhr !== xhr) return;
+        if (ev.lengthComputable) {
+          say(SENT.uploading + " " + Math.floor(100 * ev.loaded / ev.total) + "%");
+          if (ev.loaded >= ev.total) p.all = true;
+        }
+        if (p.stall) watch(p);   // it moves: its 20 seconds start again
       };
+      xhr.upload.onload = function () { if (p.xhr === xhr) p.all = true; };
       xhr.onload = function () {
+        if (p.xhr !== xhr) return;
+        p.xhr = null;
         var data = null;
         try { data = JSON.parse(xhr.responseText); } catch (err) { data = null; }
         st.sending = false;
         if (xhr.status === 201 && data && data.ok) {
           st.sent = true;
           if (kind === "task" && data.job_id) {
+            if (p.stall) clearTimeout(p.stall);
+            keep(false);
             say(SENT.uploaded, "ok");
             location.href = "/job/#" + encodeURIComponent(data.job_id);
             return;
           }
           if (kind === "ask") {
+            press = null;
             Array.prototype.forEach.call(form.querySelectorAll(".zone, label, textarea, input, .send-row"),
               function (el) { el.hidden = true; });
             say(DATA.ask.thanks, "ok");
             return;
           }
         }
+        over(p);
         st.sent = false;
         st.stop = data && typeof data.error === "string" ? data.error : "other";
-        send.disabled = false;
         say((data && (refusal(data.error) || data.message)) || SENT.refusals.other, "bad");
       };
-      xhr.onerror = xhr.ontimeout = function () {
-        st.sending = false;
-        st.stop = "network";
-        send.disabled = false;
-        say(SENT.upload_lost, "bad");
-      };
-      xhr.send(fd);
+      xhr.onerror = function () { if (p.xhr === xhr) broken(p); };
+      xhr.onabort = function () { if (p.xhr === xhr && p.stopped) broken(p); };   // stopped by the page, and ended
+      xhr.ontimeout = function () { if (p.xhr === xhr) lost(p); };              // the 15 minutes: no try again
+      xhr.send(p.fd);
+    }
+    function broken(p) {      // the try ended without an answer: the next one, by itself, once the page can send
+      if (p.stall) clearTimeout(p.stall);
+      p.stall = null;
+      p.xhr = null;
+      if (p.tries >= tries) return lost(p);
+      p.waiting = true;
+      say(BOX.again || SENT.uploading);
+      p.pause = setTimeout(function () {   // the pause before the next try, from the end of this one
+        p.pause = null;
+        if (press === p) resume();          // a press that ended meanwhile starts nothing
+      }, p.tries === 1 ? PAUSE_SECOND : PAUSE_THIRD);
+    }
+    function lost(p) {        // the last try broke off too, or the 15 minutes are over: as before ticket R
+      p.xhr = null;
+      over(p);
+      st.stop = "network";
+      say(SENT.upload_lost, "bad");
+    }
+    function resume() {       // a try that waits goes now, once its pause is over and the page is visible and online
+      var p = press;
+      if (!p || !p.waiting || p.pause || !visible() || !online()) return;
+      p.waiting = false;
+      handIn(p);
+    }
+    function watch(p) {       // the page came back during a send: a try that makes no progress for STALL_MS is frozen
+      if (p.stall) clearTimeout(p.stall);
+      p.stall = setTimeout(function () {
+        p.stall = null;
+        if (press !== p || !p.xhr || p.all) return;   // never while the body is all sent and the answer is awaited
+        p.stopped = true;
+        p.xhr.abort();        // its abort event ends it (broken); only then the next try starts
+      }, STALL_MS);
+    }
+    function back() {         // the page is in front again
+      var p = press;
+      if (!p) return;
+      if (kind === "task" && p.xhr && p.hidden && !p.all) watch(p);
+      resume();
+    }
+    document.addEventListener("visibilitychange", function () {
+      var p = press;
+      if (!p) return;
+      if (visible()) return back();
+      if (p.stall) clearTimeout(p.stall);   // hidden again: the 20 seconds count from the next return
+      p.stall = null;
+      if (p.xhr) p.hidden = true;
+    });
+    window.addEventListener("pageshow", back);
+    window.addEventListener("online", resume);
+    window.addEventListener("pagehide", function (e) {   // the page is left for good: a try that waits never starts
+      if (e && e.persisted) return;
+      var p = press;
+      if (!p || p.xhr) return;
+      if (p.pause) clearTimeout(p.pause);
+      p.pause = null;
+      press = null;
+      // should the page live on all the same (a phone that put it away without a reload), it is usable: the button
+      // on, the sentence after the last broken try; st and the summary stay as they are (sending)
+      send.disabled = false;
+      keep(false);
+      say(SENT.upload_lost, "bad");
+    });
+
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+      if (press) return;      // a press under way: never a second one (its button is off too)
+      st.pressed = true;
+      tell(sayReq, "", instruction);
+      tell(sayMail, "", email);
+      if (!instruction.value.trim() && !usual) {
+        tell(sayReq, refuse("no_instruction"), instruction);
+        instruction.focus();
+        return;
+      }
+      if (kind === "ask" && !email.value.trim()) { tell(sayMail, refuse("no_email"), email); email.focus(); return; }
+      if (kind === "task" && BOX.email_required === true && !email.value.trim()) {   // ticket R: the switch on
+        refuse("no_email");
+        tell(sayMail, BOX.email_needed, email);
+        email.focus();
+        return;
+      }
+      if (!files.length) { inZone([[refuse("no_file")]]); return; }
+      if (!instruction.value.trim()) {   // the usual request, written into the box so it is seen, and sent
+        instruction.value = usual;
+        st.usual = true;
+      }
+      inZone([]);
+      var bytes = 0;
+      files.forEach(function (h) { bytes += h.file.size; });
+      press = { start: null, fd: null, tries: 0, xhr: null, waiting: false, hidden: false, all: false, stall: null,
+                pause: null, stopped: false, bytes: bytes,
+                fields: { instruction: instruction.value.trim(), email: (email.value || "").trim(),
+                          visit: t && seen.visit ? seen.visit() : null,   // ticket Q: only while the door is on
+                          files: files.slice() } };
+      send.disabled = true;
+      st.sending = true;
+      st.again = 0;
+      say(SENT.uploading);
+      keep(true);
+      if (kind === "task") begin(press);
+      else handIn(press);
     });
   }
 

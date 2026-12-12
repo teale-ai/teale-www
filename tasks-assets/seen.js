@@ -38,6 +38,10 @@
    sites still get nothing): from() reads only whether the earlier page was ours, from its host and the first part of
    its path, which on teale.com names one of our task pages when it is in TASKS (the build writes the list as it
    publishes this script). The address itself never leaves the browser.
+   The hand-in that survives (ticket R): the drop box's summary gets one more word, again (0, 1 or 2: the tries app.js
+   made by itself for the last press after the connection broke off). A page load that was hidden while it sent, came
+   back and got through says sent in its next summary, which replaces the one that said sending, as every later
+   summary does; sending stays only for a page hidden for good while a send or a wait for a try was on.
    In node (the tests) only the pure functions and the fixed lists are given out. */
 (function () {
   "use strict";
@@ -64,6 +68,7 @@
                "bad_form", "bad_task", "instruction_too_long", "bad_email", "body_too_big", "busy_hour",
                "limit_source", "queue_full", "storage_full", "busy_uploads", "busy_unpaid", "timeout", "store_failed",
                "busy_source", "limit_day_source", "limit_day", "network", "other"];
+  var AGAIN = ["0", "1", "2"];   // ticket R: the tries the page made by itself for the last press
   var MB = 1048576;
   // ticket Q: the ad words. A click mark names the ad network itself; else utm_medium names paid traffic (as Google
   // Analytics reads it: anything with cp in it, ppc, retargeting, anything starting paid; and display, banner, ad, ads,
@@ -164,7 +169,8 @@
   // word of the last block read), and app.js's: s.box, s.files (how many held), s.kind (the first file's, by its first
   // bytes), s.size (the largest file's bytes), s.first (seconds from the open to the first file, or null), s.typed,
   // s.example (the number of the example pressed last, or 0), s.usual (ticket M: the usual request was written into
-  // the empty box and sent, and the box not changed since), s.email, s.pressed, s.stop, s.sending, s.sent
+  // the empty box and sent, and the box not changed since), s.email, s.pressed, s.stop, s.sending, s.sent, s.again
+  // (ticket R: the tries made by itself for the last press)
   function dropSummary(s) {
     var held = s.files || 0;
     var out = {
@@ -177,7 +183,8 @@
       example: s.example >= 1 && s.example <= 3 ? String(s.example) : "none",
       email: !!s.email, pressed: !!s.pressed,
       stop: !s.stop ? "none" : STOPS.indexOf(s.stop) >= 0 ? s.stop : "other",
-      end: s.sent ? "sent" : s.sending ? "sending" : s.pressed ? "stopped" : "left"
+      end: s.sent ? "sent" : s.sending ? "sending" : s.pressed ? "stopped" : "left",
+      again: AGAIN.indexOf(String(s.again)) >= 0 ? String(s.again) : "0"
     };
     if (s.ad) out.ad = s.ad;   // ticket Q: a paid visit's ad slot
     return out;
@@ -213,7 +220,7 @@
   if (typeof module === "object" && module.exports) {   // node: the tests of the pure functions and the lists
     module.exports = { device: device, from: from, range: range, size: size, dropSummary: dropSummary,
                        jobSummary: jobSummary, replaceBody: replaceBody, inView: inView, SECS: SECS, KINDS: KINDS,
-                       STOPS: STOPS, paid: paid, ADS_FROM: ADS_FROM, ADS: ADS, TASKS: TASKS };
+                       STOPS: STOPS, paid: paid, ADS_FROM: ADS_FROM, ADS: ADS, TASKS: TASKS, AGAIN: AGAIN };
     return;
   }
 
