@@ -119,6 +119,30 @@
       font-size: 0.9em;
     }
 
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.95rem;
+    }
+
+    th, td {
+      text-align: left;
+      padding: 0.6rem 0.5rem;
+      border-bottom: 1px dashed var(--dim);
+    }
+
+    th {
+      font-weight: normal;
+      color: var(--muted);
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    td { color: var(--teal); }
+
+    td:last-child, th:last-child { text-align: right; }
+
     a.link { color: var(--teal); }
     a.link:hover { text-decoration: underline; }
 
@@ -170,36 +194,53 @@
     </p>
 
     <h1>An OpenAI-compatible API for open models</h1>
-    <p>Install in one line. Swap the base URL. Point at <span class="inline-code">teale-auto</span> and let the compiler pick the right model for every request.</p>
+    <p>Teale is a distributed AI inference network: it runs open models on computers people already own and serves them through one API.</p>
+    <p class="muted">Software written for the OpenAI or Anthropic API can use it for text: change the address and the key, and ask for a model Teale lists. Image inputs and Anthropic's server tools are not supported yet.</p>
 
-    <h2>Install the CLI</h2>
-    <pre><code>curl -fsSL https://teale.com/install.sh | sh</code></pre>
-    <p class="muted" style="margin-top: -0.5rem; font-size: 0.9rem;">macOS and Linux via <span class="inline-code">install.sh</span>. Linux desktop: <a href="https://github.com/teale-ai/teale-mono/releases/download/teale-2026.06.25.1900/Teale-linux-x86_64.tar.gz" data-platform="linux" class="link">download the x86_64 tarball</a>. Windows: <a href="https://github.com/teale-ai/teale-mono/releases/download/teale-2026.09.05.0918/Teale.exe" data-platform="win" class="link">download Teale.exe</a> — the CLI ships bundled in the app. Early builds are unsigned; bypass SmartScreen on first launch.</p>
+    <h2>Get a key</h2>
+    <p class="muted">You make your own key. There is no invite and no approval, and your first sign-in comes with a small free credit. <a href="https://github.com/teale-ai/teale-mono/blob/main/docs/consuming-inference.md" class="link" target="_blank" rel="noopener">How to get a key</a></p>
 
     <h2>Use any OpenAI SDK</h2>
-    <pre><code>from openai import OpenAI
+    <pre tabindex="0" aria-label="Example: call Teale from the OpenAI SDK for Python"><code>from openai import OpenAI
 
 client = OpenAI(
     base_url="https://gateway.teale.com/v1",
-    api_key="tok_...",
+    api_key="tk_live_...",
 )
 
 response = client.chat.completions.create(
-    model="meta-llama/llama-3.1-8b-instruct",
+    model="teale/auto",
     messages=[{"role": "user", "content": "Hello"}],
 )</code></pre>
 
-    <h2>Or let teale-auto pick the model</h2>
-    <p class="muted">teale-auto is a compiler that routes each request to the right model — small for simple prompts, large for reasoning, with fallbacks across the network.</p>
-    <pre><code>response = client.chat.completions.create(
-    model="teale-auto",
+    <h2>Let Teale pick the model, or name one</h2>
+    <p class="muted">Ask for <span class="inline-code">teale/auto</span> and Teale picks the smallest available model that fits your request, or name the model you want.</p>
+    <pre tabindex="0" aria-label="Example: name a model"><code>response = client.chat.completions.create(
+    model="nousresearch/hermes-3-llama-3.1-8b",
     messages=[{"role": "user", "content": "Hello"}],
-)
-# → teale-auto routes to Hermes Llama 8B today; more models as supply scales.</code></pre>
+)</code></pre>
 
-    <h2>Models</h2>
-    <p class="muted">Hermes Llama 8B is the primary served model today. More canonical OpenRouter-slug models are added as the network scales.</p>
-    <p class="muted">Pricing per model: <a href="/docs/" class="link">full docs →</a></p>
+    <h2 id="models">Open models and what they cost</h2>
+    <p class="muted">You pay per token, the small pieces of text a model reads (in) and writes (out). These were the models and prices on 27 December 2026. The list changes as machines load other models: <a href="https://gateway.teale.com" class="link" target="_blank" rel="noopener">see the live list</a>.</p>
+    <table>
+      <thead>
+        <tr><th>Model</th><th>USD per 1M tokens</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>teale/auto</td><td>$0.10 in · $0.20 out</td></tr>
+        <tr><td>Hermes 3 (Llama 3.1 8B)</td><td>$0.10 in · $0.20 out</td></tr>
+        <tr><td>Qwen 3.6 35B A3B</td><td>$0.30 in · $0.60 out</td></tr>
+        <tr><td>GLM 5.3 Flash</td><td>$0.30 in · $1.20 out</td></tr>
+      </tbody>
+    </table>
+    <p class="muted" style="margin-top: 1.2rem;">Some models cost less elsewhere, so compare the price of the same model before you move work.</p>
+
+    <h2>What the network sees</h2>
+    <p class="muted">A network model receives your request in plain text on the machine that serves it. Do not send what you would not send to a third party. For text that has to stay with you, <a href="/mac.html" class="link">run a model on your own computer</a>.</p>
+
+    <h2>Set-up for coding agents</h2>
+    <p class="muted">The Teale command-line tool writes the settings that point Claude Code, Codex, OpenCode or Hermes at Teale, and can take them out again. The <a href="https://github.com/teale-ai/teale-mono/releases/tag/cli-v2026.12.19.2057" class="link" target="_blank" rel="noopener">Linux release</a> has this command; on a Mac you build the tool from source to get it, for now. <a href="https://github.com/teale-ai/teale-mono/blob/main/docs/harness-connections.md" class="link" target="_blank" rel="noopener">How to connect an agent</a></p>
+    <p class="muted">By hand: <a href="/openclaw/" class="link">OpenClaw</a>, <a href="/hermes-agent/" class="link">Hermes Agent</a>, <a href="/switch/" class="link">another client</a>. More: <a href="/faq/" class="link">questions and answers</a>.</p>
 
     <div class="actions">
       <a class="btn btn-primary" href="/docs/">Read the docs</a>

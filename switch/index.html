@@ -325,10 +325,10 @@
     <div class="hero-badge">For third-party AI client users</div>
     <h1>Your client got blocked. <br><span class="highlight">Your AI doesn't have to stop.</span></h1>
     <p class="subtitle">
-      Centralized AI providers are cutting off third-party clients. Teale gives you OpenAI-compatible inference through a decentralized network &mdash; no corporation decides when you lose access. Switch in 30 seconds.
+      Teale is a distributed AI inference network: it runs open models on computers people already own and serves them through one API. Keep the client you use: run an open model on your own computer, or change the base URL and the key.
     </p>
     <div class="hero-ctas">
-      <a href="#migrate" class="btn btn-white btn-large">Switch in 30 seconds</a>
+      <a href="#migrate" class="btn btn-white btn-large">Switch your client</a>
       <a href="#why" class="btn btn-outline-light btn-large">Why Teale is different</a>
     </div>
   </section>
@@ -338,29 +338,27 @@
     <div class="section-center">
       <div class="section-header">
         <h2>What happened &mdash; and what you can do</h2>
-        <p>Centralized AI providers can revoke your access at any time. Decentralized inference can't be shut off.</p>
+        <p>A model that runs on your own computer does not depend on anyone's account rules.</p>
       </div>
       <div class="problem-grid">
         <div class="problem-card old">
           <div class="label">The old way</div>
-          <h3>Centralized subscriptions</h3>
+          <h3>One provider, one account</h3>
           <ul>
-            <li>$20/month for rate-limited access</li>
-            <li>Provider decides which clients are allowed</li>
-            <li>Your tools break overnight with no warning</li>
-            <li>No API access without a separate paid plan</li>
-            <li>Your usage data trains their next model</li>
+            <li>The provider decides which clients are allowed</li>
+            <li>The model runs only on the provider's servers</li>
+            <li>Your tools stop when your access stops</li>
           </ul>
         </div>
         <div class="problem-card new">
           <div class="label">With Teale</div>
-          <h3>Decentralized inference</h3>
+          <h3>Open models</h3>
           <ul>
             <li>Run models locally for free, or use the network</li>
-            <li>Use any client &mdash; it's OpenAI-compatible</li>
-            <li>No one can revoke your access</li>
-            <li>$1 buys 20 million tokens on the network</li>
-            <li>E2E encrypted &mdash; no one sees your prompts</li>
+            <li>Use a client that speaks the OpenAI format</li>
+            <li>A local model answers on your own device</li>
+            <li>Pay per token on the network, at listed prices</li>
+            <li>The machine that serves a network request reads it in plain text</li>
           </ul>
         </div>
       </div>
@@ -372,7 +370,7 @@
     <div class="section-center">
       <div class="section-header">
         <h2>Switch your harness to Teale</h2>
-        <p>Teale's API is OpenAI-compatible. Point your existing client at localhost and you're done.</p>
+        <p>The Teale app answers OpenAI-style requests on your own Mac. Point your client at it.</p>
       </div>
 
       <div style="text-align:center;margin-bottom:3rem;font-size:0.95rem;color:var(--gray-400);">
@@ -395,20 +393,20 @@
           <div class="terminal-body">
             <div class="terminal-step">
               <div class="step-label">1. Install Teale</div>
-              <span class="prompt">$</span> <span class="cmd">curl</span> <span class="flag">-fsSL</span> <span class="string">https://teale.com/install.sh</span> <span class="cmd">| sh</span>
+              <span class="cmd">Download the app and load a model:</span> <a href="/mac.html" style="color:var(--teal-light)">teale.com/mac.html</a>
             </div>
             <div class="terminal-step">
               <div class="step-label">2. Two lines of code</div>
               <span class="cmd">from</span> <span class="string">openai</span> <span class="cmd">import</span> <span class="string">OpenAI</span><br>
               <br>
               <span class="cmd">client = OpenAI(</span><br>
-              &nbsp;&nbsp;<span class="flag">base_url</span><span class="cmd">=</span><span class="string">"http://localhost:11434/v1"</span><span class="cmd">,</span><br>
+              &nbsp;&nbsp;<span class="flag">base_url</span><span class="cmd">=</span><span class="string">"http://127.0.0.1:11435/v1"</span><span class="cmd">,</span><br>
               &nbsp;&nbsp;<span class="flag">api_key</span><span class="cmd">=</span><span class="string">"teale"</span><br>
               <span class="cmd">)</span><br>
               <br>
-              <span class="comment"># Use exactly like you used the OpenAI or Anthropic SDK</span><br>
+              <span class="comment"># Then use it like the OpenAI SDK, with a model you have loaded</span><br>
               <span class="cmd">response = client.chat.completions.create(</span><br>
-              &nbsp;&nbsp;<span class="flag">model</span><span class="cmd">=</span><span class="string">"llama-3.1-8b"</span><span class="cmd">,</span><br>
+              &nbsp;&nbsp;<span class="flag">model</span><span class="cmd">=</span><span class="string">"teale-auto"</span><span class="cmd">,</span><br>
               &nbsp;&nbsp;<span class="flag">messages</span><span class="cmd">=[{</span><span class="string">"role"</span><span class="cmd">:</span> <span class="string">"user"</span><span class="cmd">,</span> <span class="string">"content"</span><span class="cmd">:</span> <span class="string">"Hello"</span><span class="cmd">}]</span><br>
               <span class="cmd">)</span>
             </div>
@@ -426,7 +424,7 @@
           <div class="terminal-body">
             <div class="terminal-step">
               <div class="step-label">1. Install Teale</div>
-              <span class="prompt">$</span> <span class="cmd">curl</span> <span class="flag">-fsSL</span> <span class="string">https://teale.com/install.sh</span> <span class="cmd">| sh</span>
+              <span class="cmd">Download the app and load a model:</span> <a href="/mac.html" style="color:var(--teal-light)">teale.com/mac.html</a>
             </div>
             <div class="terminal-step">
               <div class="step-label">2. Edit ~/.continue/config.json</div>
@@ -434,17 +432,15 @@
               &nbsp;&nbsp;<span class="string">"models"</span><span class="cmd">: [{</span><br>
               &nbsp;&nbsp;&nbsp;&nbsp;<span class="string">"title"</span><span class="cmd">:</span> <span class="string">"Teale Local"</span><span class="cmd">,</span><br>
               &nbsp;&nbsp;&nbsp;&nbsp;<span class="string">"provider"</span><span class="cmd">:</span> <span class="string">"openai"</span><span class="cmd">,</span><br>
-              &nbsp;&nbsp;&nbsp;&nbsp;<span class="string">"model"</span><span class="cmd">:</span> <span class="string">"llama-3.1-8b"</span><span class="cmd">,</span><br>
-              &nbsp;&nbsp;&nbsp;&nbsp;<span class="string">"apiBase"</span><span class="cmd">:</span> <span class="string">"http://localhost:11434/v1"</span><span class="cmd">,</span><br>
+              &nbsp;&nbsp;&nbsp;&nbsp;<span class="string">"model"</span><span class="cmd">:</span> <span class="string">"teale-auto"</span><span class="cmd">,</span><br>
+              &nbsp;&nbsp;&nbsp;&nbsp;<span class="string">"apiBase"</span><span class="cmd">:</span> <span class="string">"http://127.0.0.1:11435/v1"</span><span class="cmd">,</span><br>
               &nbsp;&nbsp;&nbsp;&nbsp;<span class="string">"apiKey"</span><span class="cmd">:</span> <span class="string">"teale"</span><br>
               &nbsp;&nbsp;<span class="cmd">}]</span><br>
               <span class="cmd">}</span>
             </div>
             <div class="terminal-step">
               <div class="step-label">3. Code with AI in your editor</div>
-              <span class="comment"># Continue's autocomplete, chat, and edit all work.</span><br>
-              <span class="comment"># No API key costs. No rate limits. Runs on your Mac.</span><br>
-              <span class="output">Ready. Continue.dev connected to Teale.</span>
+              <span class="comment"># Requests go to the model loaded on your Mac.</span>
             </div>
           </div>
         </div>
@@ -460,33 +456,31 @@
           <div class="terminal-body">
             <div class="terminal-step">
               <div class="step-label">1. Install Teale</div>
-              <span class="prompt">$</span> <span class="cmd">curl</span> <span class="flag">-fsSL</span> <span class="string">https://teale.com/install.sh</span> <span class="cmd">| sh</span>
+              <span class="cmd">Download the app and load a model:</span> <a href="/mac.html" style="color:var(--teal-light)">teale.com/mac.html</a>
             </div>
             <div class="terminal-step">
               <div class="step-label">2. Point any client at Teale</div>
               <span class="comment"># Teale exposes an OpenAI-compatible API at:</span><br>
-              <span class="output">http://localhost:11434/v1</span><br>
+              <span class="output">http://127.0.0.1:11435/v1</span><br>
               <br>
               <span class="comment"># Supports:</span><br>
               <span class="comment">#   POST /v1/chat/completions (streaming + non-streaming)</span><br>
               <span class="comment">#   GET  /v1/models</span><br>
               <br>
-              <span class="comment"># Any app that lets you set a custom base URL works:</span><br>
-              <span class="comment"># Chatbox, TypingMind, BoltAI, Msty, LibreChat,</span><br>
-              <span class="comment"># LangChain, LlamaIndex, or plain curl.</span>
+              <span class="comment"># For a client that lets you set the base URL, or plain curl.</span>
             </div>
             <div class="terminal-step">
               <div class="step-label">3. Verify with curl</div>
-              <span class="prompt">$</span> <span class="cmd">curl</span> <span class="string">http://localhost:11434/v1/models</span><br>
-              <span class="output">{"data": [{"id": "llama-3.1-8b", ...}, {"id": "gemma-2-2b", ...}]}</span>
+              <span class="prompt">$</span> <span class="cmd">curl</span> <span class="string">http://127.0.0.1:11435/v1/models</span><br>
+              <span class="output">{"data": [{"id": "...", ...}]}</span>
             </div>
           </div>
         </div>
       </div>
 
       <div class="migrate-note">
-        Need the network for larger models your Mac can't run locally?<br>
-        <a href="/docs/getting-started/quickstart-api/">See the API quickstart</a> &mdash; fund with $1 and get 20 million tokens.
+        Want a model your computer cannot run?<br>
+        <a href="/developers/">Use the network</a>: change the base URL to https://gateway.teale.com/v1 and use your own key.
       </div>
     </div>
   </section>
@@ -495,98 +489,53 @@
   <section id="why" class="why-section">
     <div class="section-center">
       <div class="section-header">
-        <h2>Why this won't happen again with Teale</h2>
-        <p>Teale is a decentralized network. There's no single company that can cut you off.</p>
+        <h2>Why open models help</h2>
+        <p>The model can run on hardware you control, and the code is open.</p>
       </div>
       <div class="why-grid">
         <div class="why-card">
           <div class="why-icon">&#x1f513;</div>
-          <h3>No gatekeepers</h3>
-          <p>Models run on your hardware or on the peer network. No corporation decides which clients are "allowed." Use any tool you want.</p>
+          <h3>Your own hardware</h3>
+          <p>An open model runs on your own computer, with the client you choose. For larger models there is the network.</p>
         </div>
         <div class="why-card">
           <div class="why-icon">&#x1f4b0;</div>
-          <h3>100x cheaper</h3>
-          <p>Free locally. $0.05 per million tokens on the network. That's $1 for 20 million tokens &mdash; what costs $20+ on centralized APIs.</p>
+          <h3>Clear prices</h3>
+          <p>A local model costs no credits. On the network you pay per token: teale/auto was $0.10 per million tokens in and $0.20 out on 27 December 2026.</p>
         </div>
         <div class="why-card">
           <div class="why-icon">&#x1f512;</div>
-          <h3>E2E encrypted</h3>
-          <p>All network traffic uses Noise protocol encryption. No one &mdash; not even relay operators &mdash; can read your prompts or completions.</p>
+          <h3>Private on your device</h3>
+          <p>With a local model, the request stays on the device. The network is different: the machine that serves a request receives it in plain text.</p>
         </div>
         <div class="why-card">
           <div class="why-icon">&#x1f310;</div>
           <h3>Open source</h3>
-          <p>The entire stack is open source. Audit the code, fork it, self-host it. <a href="https://github.com/teale-ai" style="color:var(--teal);text-decoration:none;">github.com/teale-ai</a></p>
+          <p>You can read the code behind the network and the apps. <a href="https://github.com/teale-ai" style="color:var(--teal);text-decoration:none;">github.com/teale-ai</a></p>
         </div>
         <div class="why-card">
           <div class="why-icon">&#x1f4bb;</div>
-          <h3>Earn while idle</h3>
-          <p>Share your Mac's compute when you're not using it and earn money. The network pays contributors, not shareholders.</p>
+          <h3>Earning: not open yet</h3>
+          <p>Today only machines Teale has approved serve other people. A new machine will not earn credits yet.</p>
         </div>
         <div class="why-card">
           <div class="why-icon">&#x26a1;</div>
           <h3>OpenAI-compatible</h3>
-          <p>Drop-in replacement for any app built on the OpenAI API. Change the base URL, keep everything else.</p>
+          <p>Change the base URL and the key, and ask for a model Teale lists. For text; image inputs are not supported yet.</p>
         </div>
       </div>
-    </div>
-  </section>
-
-  <!-- ── Cost Comparison ── -->
-  <section class="cost-section">
-    <div class="section-center">
-      <div class="section-header">
-        <h2>What you were paying vs. what you'll pay</h2>
-      </div>
-      <table class="cost-table">
-        <thead>
-          <tr>
-            <th>What you need</th>
-            <th>Centralized</th>
-            <th>Teale</th>
-            <th>Savings</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td>Chat with AI (casual use)</td>
-            <td class="price-old">$20/mo subscription</td>
-            <td class="price-teale">$0 (local)</td>
-            <td class="savings">Free</td>
-          </tr>
-          <tr>
-            <td>1M tokens via API</td>
-            <td class="price-old">$3 &ndash; $15</td>
-            <td class="price-teale">$0.05</td>
-            <td class="savings">60&ndash;300x</td>
-          </tr>
-          <tr>
-            <td>Coding assistant (Continue, etc.)</td>
-            <td class="price-old">$20/mo + rate limits</td>
-            <td class="price-teale">$0 (local)</td>
-            <td class="savings">Free</td>
-          </tr>
-          <tr>
-            <td>Agent workflows (100M tokens/mo)</td>
-            <td class="price-old">$300 &ndash; $1,500</td>
-            <td class="price-teale">$5</td>
-            <td class="savings">60&ndash;300x</td>
-          </tr>
-        </tbody>
-      </table>
     </div>
   </section>
 
   <!-- ── Final CTA ── -->
   <section class="cta-section">
-    <h2>Don't wait for the next shutdown</h2>
-    <p>Centralized AI will keep tightening control. Own your inference. Join a network where users are participants, not products.</p>
+    <h2>Try an open model on your own computer</h2>
+    <p>Download the app, load a model and point your client at it.</p>
     <div class="cta-buttons">
-      <a href="https://teale.com/install.sh" onclick="navigator.clipboard.writeText('curl -fsSL https://teale.com/install.sh | sh')" class="btn btn-white btn-large">Install Teale</a>
-      <a href="https://github.com/teale-ai/teale-mac-app" class="btn btn-outline-light btn-large">View Source on GitHub</a>
+      <a href="/mac.html" class="btn btn-white btn-large">Get the app</a>
+      <a href="https://github.com/teale-ai/teale-mono" class="btn btn-outline-light btn-large">View Source on GitHub</a>
     </div>
-    <p class="cta-note">macOS 14+ &middot; Apple Silicon &middot; 100% free &middot; 100% open source</p>
+    <p class="cta-note">Mac (Apple Silicon, macOS 14 or later), Windows and Linux &middot; free app &middot; open source</p>
   </section>
 
   <footer>

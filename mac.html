@@ -87,6 +87,15 @@
     p { margin-bottom: 1.2rem; }
 
     .muted { color: var(--muted); }
+    .muted a { color: var(--teal); }
+
+    .inline-code {
+      background: #111c33;
+      padding: 0.1rem 0.4rem;
+      border: 1px solid var(--dim);
+      border-radius: 3px;
+      font-size: 0.9em;
+    }
 
     h2 {
       font-size: 0.85rem;
@@ -180,50 +189,38 @@
     </p>
 
     <h1>Run open models locally, on your own computer</h1>
-    <p class="muted">Any laptop with 16&nbsp;GB of RAM can run Hermes&nbsp;Llama 8B — the model the network primarily serves. What you contribute overnight offsets what you use during the day, or cashes out in USD.</p>
+    <p>Teale is a distributed AI inference network: it runs open models on computers people already own and serves them through one API.</p>
+    <p class="muted">The Teale app does a second thing: it lets you chat with an open model that runs on your own machine. It is free to use, and the model answers on the device.</p>
 
-    <h2>What you earn</h2>
+    <h2>What stays on your device</h2>
     <table>
       <thead>
-        <tr>
-          <th>Device</th>
-          <th>Idle hours</th>
-          <th>USD / month</th>
-          <th>Teale Credits / day</th>
-        </tr>
+        <tr><th>Model you select</th><th>Who receives your text</th></tr>
       </thead>
       <tbody>
-        <tr><td>MacBook · 16&nbsp;GB</td><td>12 h</td><td>~$10</td><td>~3,000</td></tr>
-        <tr><td>MacBook · 16&nbsp;GB</td><td>20 h</td><td>~$17</td><td>~5,000</td></tr>
-        <tr><td>Windows PC · 16&nbsp;GB</td><td>12 h</td><td>~$10</td><td>~3,000</td></tr>
-        <tr><td>Windows PC · 16&nbsp;GB</td><td>20 h</td><td>~$17</td><td>~5,000</td></tr>
+        <tr><td>A local model</td><td>Your own computer. The request stays on the device.</td></tr>
+        <tr><td>A network model</td><td>The machine that serves it, in plain text, with the earlier messages of the same chat.</td></tr>
       </tbody>
     </table>
+    <p class="muted" style="margin-top: 1.2rem;">Both kinds stand in the same app, so look at which model is selected before you send. If the model you chose is no longer available, the app switches to another one, which can be a network model. A local model costs nothing. A network model costs credits.</p>
 
-    <h2>What it costs to use</h2>
-    <table>
-      <thead>
-        <tr>
-          <th>Model</th>
-          <th>USD / 1M tokens</th>
-          <th>Teale Credits / 1M tokens</th>
-        </tr>
-      </thead>
-      <tbody>
-        <tr><td>Hermes Llama 8B <span class="muted">(primary)</span></td><td>$0.10 in · $0.20 out</td><td>1,000 in · 2,000 out</td></tr>
-      </tbody>
-    </table>
-    <p class="muted" style="margin-top: 0.75rem; font-size: 0.9rem;">More models come online as supply scales. Pick the view that makes sense to you — toggle between USD and Teale Credits in the app settings.</p>
+    <h2>Which models run locally</h2>
+    <p class="muted">You load one from the app's Supply tab, and it has to fit your computer's memory. The Mac app's catalog includes Llama 3.2 1B and 3B, Gemma 3 4B, Hermes 3 8B, Qwen 3 8B, Gemma 3 27B and Qwen 3 32B.</p>
 
-    <p class="note">Numbers are illustrative and assume ~60% utilization while idle. Live rates publish from gateway.teale.com.</p>
+    <h2>Call it from your own programs</h2>
+    <p class="muted">The Mac app answers requests in the OpenAI format at <span class="inline-code">http://127.0.0.1:11435/v1</span>. On Windows and Linux, the app's Demand tab shows the local address.</p>
+    <p class="muted">Name the model you have loaded. If a program asks the Mac app for a model that is not loaded, the app can pass the request on to the network, where it costs credits and is read in plain text by the machine that serves it.</p>
+
+    <h2>Earning with it</h2>
+    <p class="muted">Not yet. Your machine will not serve other people or earn credits today; <a href="/providers/">this is how it stands</a>.</p>
 
     <div class="actions">
-      <a class="btn btn-primary" data-platform="mac" href="https://github.com/teale-ai/teale-mono/releases/download/mac-v2026.06.25.1900/Teale.dmg">Download for Mac</a>
-      <a class="btn btn-primary" data-platform="win" href="https://github.com/teale-ai/teale-mono/releases/download/teale-2026.09.05.0918/Teale.exe">Download for Windows</a>
-      <a class="btn btn-primary" data-platform="linux" href="https://github.com/teale-ai/teale-mono/releases/download/teale-2026.06.25.1900/Teale-linux-x86_64.tar.gz">Download for Linux</a>
+      <a class="btn btn-primary" data-platform="mac" href="https://github.com/teale-ai/teale-mono/releases/download/mac-v2026.09.19.0611/Teale.dmg">Download for Mac</a>
+      <a class="btn btn-primary" data-platform="win" href="https://github.com/teale-ai/teale-mono/releases/download/teale-2026.12.24.0203/Teale.exe">Download for Windows</a>
+      <a class="btn btn-primary" data-platform="linux" href="https://github.com/teale-ai/teale-mono/releases/download/teale-2026.12.24.0203/Teale-linux-x86_64.tar.gz">Download for Linux</a>
       <a class="btn btn-secondary" href="/">Back to manifesto</a>
     </div>
-    <p class="muted" style="margin-top: 1.25rem; font-size: 0.8rem;">Early tester builds — you'll need to bypass your OS security prompt on first launch (Gatekeeper on Mac, SmartScreen on Windows). Linux ships today as an unsigned x86_64 tarball. The apps aren't signed yet.</p>
+    <p class="muted" style="margin-top: 1.25rem; font-size: 0.8rem;">These are early builds, and your system may warn you the first time you open one. The Mac app needs Apple Silicon and macOS 14 or later; it is signed, but not yet notarized by Apple. The Windows and Linux builds are not signed. Linux is x86_64 only.</p>
   </main>
   <script src="/auto-release.js" defer></script>
 </body>

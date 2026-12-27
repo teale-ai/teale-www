@@ -1,8 +1,8 @@
 # teale-www
 
-Website for [Teale](https://teale.com) — decentralized AI inference for everyone.
+Website for [Teale](https://teale.com).
 
-Run AI for free on your Mac, access the network for 100x less than OpenAI, or earn money sharing your idle compute.
+Teale is a distributed AI inference network: it runs open models on computers people already own and serves them through one API.
 
 ## Structure
 

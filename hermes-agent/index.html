@@ -184,41 +184,27 @@
 
     <h1>Hermes Agent on open models: point it at Teale</h1>
 
-    <p class="muted">Hermes speaks OpenAI. Teale is OpenAI-compatible, backed by the world's idle laptops. Tool use, chains, memory, streaming — all keep working.</p>
+    <p>Teale is a distributed AI inference network: it runs open models on computers people already own and serves them through one API.</p>
+    <p class="muted">Hermes Agent speaks the OpenAI format, and Teale answers in it, with open models. You make your own key. There is no invite and no approval, and your first sign-in comes with a small free credit. <a href="https://github.com/teale-ai/teale-mono/blob/main/docs/consuming-inference.md" class="link" target="_blank" rel="noopener">How to get a key</a></p>
 
-    <h2>Reliable supply</h2>
-    <p class="muted">Most devices on the network run a unified Hermes-3-Llama 3.1 8B. Your agent's multi-step calls route across whichever laptops are free — consistent model, consistent behavior between steps.</p>
+    <h2>Which model answers</h2>
+    <p class="muted">Ask for <span class="inline-code">teale/auto</span> and Teale picks the smallest available model that fits your request, or name the model you want. The <a href="https://gateway.teale.com" class="link" target="_blank" rel="noopener">live list</a> shows which models are up right now, with their prices and measured speeds.</p>
 
-    <h2>Performance</h2>
-    <table>
-      <thead>
-        <tr>
-          <th>Model</th>
-          <th>TTFT</th>
-          <th>TPS</th>
-          <th>Credits / 1M</th>
-        </tr>
-      </thead>
-      <tbody>
-        <tr><td>Hermes-3-Llama 3.1 8B</td><td>~200ms</td><td>~45</td><td>800</td></tr>
-        <tr><td>Qwen 3 32B</td><td>~350ms</td><td>~18</td><td>3,200</td></tr>
-        <tr><td>Llama 4 Scout 109B MoE</td><td>~500ms</td><td>~12</td><td>10,900</td></tr>
-      </tbody>
-    </table>
-    <p class="note">Illustrative figures. Live metrics stream from <a href="https://gateway.teale.com" class="link" target="_blank" rel="noopener">gateway.teale.com</a>.</p>
+    <h2>What the network sees</h2>
+    <p class="muted">A network model receives your request in plain text on the machine that serves it. Do not give an agent on the network anything you would not send to a third party.</p>
 
     <h2>Switch your base URL</h2>
-    <p class="muted">Point Hermes at Teale. Keep every other setting.</p>
+    <p class="muted">Point Hermes at Teale and use your own key. The Teale command-line tool can write this setting for you: <a href="https://github.com/teale-ai/teale-mono/blob/main/docs/harness-connections.md" class="link" target="_blank" rel="noopener">how to connect an agent</a>.</p>
     <pre><code>export OPENAI_BASE_URL="https://gateway.teale.com/v1"
-export OPENAI_API_KEY="tok_..."</code></pre>
+export OPENAI_API_KEY="tk_live_..."</code></pre>
 
     <div class="actions">
-      <a class="btn btn-primary" data-platform="mac" href="https://github.com/teale-ai/teale-mono/releases/download/mac-v2026.06.25.1900/Teale.dmg">Download for Mac</a>
-      <a class="btn btn-primary" data-platform="win" href="https://github.com/teale-ai/teale-mono/releases/download/teale-2026.09.05.0918/Teale.exe">Download for Windows</a>
-      <a class="btn btn-primary" data-platform="linux" href="https://github.com/teale-ai/teale-mono/releases/download/teale-2026.06.25.1900/Teale-linux-x86_64.tar.gz">Download for Linux</a>
+      <a class="btn btn-primary" data-platform="mac" href="https://github.com/teale-ai/teale-mono/releases/download/mac-v2026.09.19.0611/Teale.dmg">Download for Mac</a>
+      <a class="btn btn-primary" data-platform="win" href="https://github.com/teale-ai/teale-mono/releases/download/teale-2026.12.24.0203/Teale.exe">Download for Windows</a>
+      <a class="btn btn-primary" data-platform="linux" href="https://github.com/teale-ai/teale-mono/releases/download/teale-2026.12.24.0203/Teale-linux-x86_64.tar.gz">Download for Linux</a>
       <a class="btn btn-secondary" href="/docs/">Read the docs</a>
     </div>
-    <p class="muted" style="margin-top: 1.25rem; font-size: 0.8rem;">Early tester builds — you'll need to bypass your OS security prompt on first launch (Gatekeeper on Mac, SmartScreen on Windows). Linux ships today as an unsigned x86_64 tarball. The apps aren't signed yet.</p>
+    <p class="muted" style="margin-top: 1.25rem; font-size: 0.8rem;">These are early builds, and your system may warn you the first time you open one. The Mac app needs Apple Silicon and macOS 14 or later; it is signed, but not yet notarized by Apple. The Windows and Linux builds are not signed. Linux is x86_64 only.</p>
   </main>
   <script src="/auto-release.js" defer></script>
 </body>
