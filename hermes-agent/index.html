@@ -3,12 +3,22 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Teale - Distributed Inference for Local AI</title>
-  <meta name="description" content="Run Hermes agents on Teale's distributed inference network for OpenAI-compatible local AI backed by idle personal devices.">
-  <meta property="og:title" content="Hermes on Teale - Distributed Local AI">
-  <meta property="og:description" content="Point Hermes agents at Teale for OpenAI-compatible local AI inference across a distributed network.">
+  <title>Use Hermes Agent with open models: set up the Teale API</title>
+  <meta name="description" content="Point Hermes Agent at Teale, an OpenAI-compatible API for open models. Set the base URL and your own key by hand, or let the Teale command-line tool do it.">
+  <meta property="og:title" content="Use Hermes Agent with open models: set up the Teale API">
+  <meta property="og:description" content="Point Hermes Agent at Teale, an OpenAI-compatible API for open models. Set the base URL and your own key by hand, or let the Teale command-line tool do it.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://teale.com/hermes-agent/">
+  <meta property="og:site_name" content="Teale">
+  <meta property="og:image" content="https://teale.com/share/teale.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Teale: distributed AI inference for the world">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Use Hermes Agent with open models: set up the Teale API">
+  <meta name="twitter:description" content="Point Hermes Agent at Teale, an OpenAI-compatible API for open models. Set the base URL and your own key by hand, or let the Teale command-line tool do it.">
+  <meta name="twitter:image" content="https://teale.com/share/teale.png">
+  <link rel="canonical" href="https://teale.com/hermes-agent/">
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
   <link rel="icon" type="image/png" sizes="1024x1024" href="/favicon.png">
   <link rel="apple-touch-icon" href="/favicon.png">
@@ -51,6 +61,8 @@
     .eyebrow a:hover { color: var(--teal); }
     .eyebrow .current { color: var(--teal); }
     .eyebrow .sep { margin: 0 0.35rem; opacity: 0.6; }
+
+    h1 { font-size: inherit; font-weight: inherit; line-height: inherit; margin-bottom: 1.2rem; }
 
     p { margin-bottom: 1.2rem; }
 
@@ -170,7 +182,7 @@
       <span class="sep">|</span> <a href="/providers/">for Providers</a>
     </p>
 
-    <p>Your agents don't need a centralized API.</p>
+    <h1>Hermes Agent on open models: point it at Teale</h1>
 
     <p class="muted">Hermes speaks OpenAI. Teale is OpenAI-compatible, backed by the world's idle laptops. Tool use, chains, memory, streaming — all keep working.</p>
 

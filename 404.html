@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Page not found | Teale</title>
+  <meta name="description" content="There is no page at this address on teale.com.">
+  <meta name="robots" content="noindex">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="icon" type="image/png" sizes="1024x1024" href="/favicon.png">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --bg: #0f172a;
+      --teal: #14b8a6;
+      --muted: #94a3b8;
+      --dim: #475569;
+      --codebg: #111c33;
+    }
+
+    html, body { min-height: 100vh; }
+
+    body {
+      background: var(--bg);
+      color: var(--teal);
+      font-family: 'SF Mono', 'Fira Code', 'Cascadia Code', ui-monospace, Menlo, monospace;
+      font-size: 1rem;
+      line-height: 1.7;
+      padding: 4rem 2rem 3rem;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    main, footer {
+      max-width: 720px;
+      width: 100%;
+      margin: 0 auto;
+    }
+
+    .eyebrow {
+      color: var(--muted);
+      font-size: 0.85rem;
+      letter-spacing: 0.05em;
+      margin-bottom: 3rem;
+    }
+    .eyebrow a { color: var(--muted); text-decoration: none; white-space: nowrap; transition: color 0.15s ease; }
+    .eyebrow a:hover { color: var(--teal); }
+    .eyebrow .current { color: var(--teal); }
+    .eyebrow .sep { margin: 0 0.35rem; opacity: 0.6; }
+
+    h1 {
+      font-size: 1.9rem;
+      line-height: 1.25;
+      letter-spacing: -0.02em;
+      margin-bottom: 1.75rem;
+    }
+
+    h2 {
+      font-size: 0.85rem;
+      font-weight: normal;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      margin: 4rem 0 1.75rem;
+      padding-bottom: 0.5rem;
+      border-bottom: 1px solid var(--dim);
+    }
+
+    h3 {
+      font-size: 1rem;
+      margin: 2.25rem 0 0.4rem;
+    }
+
+    h2, h3 { scroll-margin-top: 1.5rem; }
+
+    p { margin-bottom: 1.2rem; }
+
+    .muted { color: var(--muted); }
+    .small { font-size: 0.8rem; }
+
+    main a:not(.btn) { color: var(--teal); text-underline-offset: 0.2em; }
+    main .eyebrow a:not(.current) { color: var(--muted); }
+    main .eyebrow a:hover { color: var(--teal); }
+
+    a:focus-visible, pre:focus-visible { outline: 2px solid var(--teal); outline-offset: 3px; }
+
+    ul { list-style: none; }
+
+    li {
+      color: var(--muted);
+      margin-bottom: 0.75rem;
+      padding-left: 1.4rem;
+      position: relative;
+    }
+
+    li::before {
+      content: ">";
+      position: absolute;
+      left: 0;
+      color: var(--teal);
+    }
+
+    pre {
+      background: var(--codebg);
+      border: 1px solid var(--dim);
+      border-radius: 4px;
+      padding: 1rem 1.25rem;
+      overflow-x: auto;
+      font-size: 0.85rem;
+      line-height: 1.5;
+      margin-bottom: 1.2rem;
+    }
+
+    code { font-family: inherit; }
+
+    .inline-code {
+      background: var(--codebg);
+      padding: 0.1rem 0.4rem;
+      border: 1px solid var(--dim);
+      border-radius: 3px;
+      font-size: 0.9em;
+      white-space: nowrap;
+    }
+
+    .actions {
+      display: flex;
+      gap: 1rem;
+      margin: 2rem 0 1.25rem;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0.7rem 1.25rem;
+      font-family: inherit;
+      font-size: 0.95rem;
+      text-decoration: none;
+      border: 1px solid var(--teal);
+      transition: background 0.15s ease, color 0.15s ease;
+      cursor: pointer;
+    }
+
+    .btn-primary { background: var(--teal); color: var(--bg); }
+    .btn-primary:hover { background: transparent; color: var(--teal); }
+
+    .btn-secondary { background: transparent; color: var(--teal); }
+    .btn-secondary:hover { background: var(--teal); color: var(--bg); }
+
+    footer {
+      margin-top: 4rem;
+      color: var(--muted);
+      font-size: 0.8rem;
+    }
+    footer a { color: var(--muted); }
+    footer a:hover { color: var(--teal); }
+
+    @media (max-width: 480px) {
+      body { padding: 2rem 1.25rem 2.5rem; font-size: 0.95rem; }
+      .eyebrow { margin-bottom: 2rem; font-size: 0.75rem; }
+      .eyebrow .sep { margin: 0 0.25rem; }
+      h1 { font-size: 1.6rem; margin-bottom: 1.25rem; }
+      h2 { font-size: 0.75rem; margin-top: 3rem; }
+      pre { font-size: 0.75rem; padding: 0.75rem 1rem; }
+      .actions { flex-direction: column; gap: 0.75rem; }
+      .btn { width: 100%; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <p class="eyebrow"><a href="/">Teale</a></p>
+
+    <h1>Page not found</h1>
+
+    <p>There is no page at this address. It may have moved, or the link may have a typing mistake.</p>
+
+    <ul>
+      <li><a href="/">Homepage</a>: what Teale is and what works today.</li>
+      <li><a href="/faq/">Questions and answers</a>: open models, prices, privacy and earning.</li>
+      <li><a href="/developers/">Developer page</a>: call open models through one API.</li>
+      <li><a href="/mac.html">The app</a>: run a model on your own computer.</li>
+      <li><a href="/tasks/">File tasks</a>: drop a file and get it back done.</li>
+    </ul>
+  </main>
+</body>
+</html>

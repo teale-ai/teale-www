@@ -3,12 +3,22 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Teale - Distributed Inference for Local AI</title>
-  <meta name="description" content="Run OpenClaw on Teale's OpenAI-compatible distributed inference network for local AI, backed by idle personal devices.">
-  <meta property="og:title" content="OpenClaw on Teale - Distributed Local AI">
-  <meta property="og:description" content="Point OpenClaw at Teale for OpenAI-compatible local AI inference across a distributed network.">
+  <title>Use OpenClaw with open models: set up the Teale API</title>
+  <meta name="description" content="Point OpenClaw at Teale, an OpenAI-compatible API for open models. Set the base URL and your own key, then ask for teale/auto or name the model you want.">
+  <meta property="og:title" content="Use OpenClaw with open models: set up the Teale API">
+  <meta property="og:description" content="Point OpenClaw at Teale, an OpenAI-compatible API for open models. Set the base URL and your own key, then ask for teale/auto or name the model you want.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://teale.com/openclaw/">
+  <meta property="og:site_name" content="Teale">
+  <meta property="og:image" content="https://teale.com/share/teale.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Teale: distributed AI inference for the world">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Use OpenClaw with open models: set up the Teale API">
+  <meta name="twitter:description" content="Point OpenClaw at Teale, an OpenAI-compatible API for open models. Set the base URL and your own key, then ask for teale/auto or name the model you want.">
+  <meta name="twitter:image" content="https://teale.com/share/teale.png">
+  <link rel="canonical" href="https://teale.com/openclaw/">
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
   <link rel="icon" type="image/png" sizes="1024x1024" href="/favicon.png">
   <link rel="apple-touch-icon" href="/favicon.png">
@@ -51,6 +61,8 @@
     .eyebrow a:hover { color: var(--teal); }
     .eyebrow .current { color: var(--teal); }
     .eyebrow .sep { margin: 0 0.35rem; opacity: 0.6; }
+
+    h1 { font-size: inherit; font-weight: inherit; line-height: inherit; margin-bottom: 1.2rem; }
 
     p { margin-bottom: 1.2rem; }
 
@@ -170,7 +182,7 @@
       <span class="sep">|</span> <a href="/providers/">for Providers</a>
     </p>
 
-    <p>OpenClaw still works. Point it at Teale.</p>
+    <h1>OpenClaw on open models: point it at Teale</h1>
 
     <p class="muted">OpenClaw needs an OpenAI-compatible API — not Claude specifically. Teale gives you one, backed by the world's idle laptops. No subscription, no rate limits, no account.</p>
 
