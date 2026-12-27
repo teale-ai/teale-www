@@ -3,10 +3,10 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Teale - Distributed Inference for Local AI</title>
-  <meta name="description" content="Teale is a distributed inference network for local AI, routing OpenAI-compatible requests across idle personal devices running open models.">
-  <meta property="og:title" content="Teale - Distributed Inference for Local AI">
-  <meta property="og:description" content="Run local AI and serve OpenAI-compatible inference through a distributed network of personal devices.">
+  <title>Teale - Distributed AI inference for the world</title>
+  <meta name="description" content="Teale is building a network that runs open AI models on machines people already own and serves them to anyone through one API. What works today, and what comes next.">
+  <meta property="og:title" content="Teale - Distributed AI inference for the world">
+  <meta property="og:description" content="Open AI models on machines people already own, for anyone, through one API. What works today, and what comes next.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://teale.com">
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
@@ -19,6 +19,8 @@
       --bg: #0f172a;
       --teal: #14b8a6;
       --muted: #94a3b8;
+      --dim: #475569;
+      --codebg: #111c33;
     }
 
     html, body { min-height: 100vh; }
@@ -29,16 +31,14 @@
       font-family: 'SF Mono', 'Fira Code', 'Cascadia Code', ui-monospace, Menlo, monospace;
       font-size: 1rem;
       line-height: 1.7;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 2rem;
+      padding: 4rem 2rem 3rem;
       -webkit-font-smoothing: antialiased;
     }
 
-    main {
+    main, footer {
       max-width: 720px;
       width: 100%;
+      margin: 0 auto;
     }
 
     .eyebrow {
@@ -47,19 +47,89 @@
       letter-spacing: 0.05em;
       margin-bottom: 3rem;
     }
-    .eyebrow a { color: var(--muted); text-decoration: none; transition: color 0.15s ease; }
+    .eyebrow a { color: var(--muted); text-decoration: none; white-space: nowrap; transition: color 0.15s ease; }
     .eyebrow a:hover { color: var(--teal); }
     .eyebrow .current { color: var(--teal); }
     .eyebrow .sep { margin: 0 0.35rem; opacity: 0.6; }
 
+    h1 {
+      font-size: 1.9rem;
+      line-height: 1.25;
+      letter-spacing: -0.02em;
+      margin-bottom: 1.75rem;
+    }
+
+    h2 {
+      font-size: 0.85rem;
+      font-weight: normal;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      margin: 4rem 0 1.75rem;
+      padding-bottom: 0.5rem;
+      border-bottom: 1px solid var(--dim);
+    }
+
+    h3 {
+      font-size: 1rem;
+      margin: 2.25rem 0 0.4rem;
+    }
+
+    h2, h3 { scroll-margin-top: 1.5rem; }
+
     p { margin-bottom: 1.2rem; }
 
     .muted { color: var(--muted); }
+    .small { font-size: 0.8rem; }
+
+    main a:not(.btn) { color: var(--teal); text-underline-offset: 0.2em; }
+    main .eyebrow a:not(.current) { color: var(--muted); }
+    main .eyebrow a:hover { color: var(--teal); }
+
+    a:focus-visible, pre:focus-visible { outline: 2px solid var(--teal); outline-offset: 3px; }
+
+    ul { list-style: none; }
+
+    li {
+      color: var(--muted);
+      margin-bottom: 0.75rem;
+      padding-left: 1.4rem;
+      position: relative;
+    }
+
+    li::before {
+      content: ">";
+      position: absolute;
+      left: 0;
+      color: var(--teal);
+    }
+
+    pre {
+      background: var(--codebg);
+      border: 1px solid var(--dim);
+      border-radius: 4px;
+      padding: 1rem 1.25rem;
+      overflow-x: auto;
+      font-size: 0.85rem;
+      line-height: 1.5;
+      margin-bottom: 1.2rem;
+    }
+
+    code { font-family: inherit; }
+
+    .inline-code {
+      background: var(--codebg);
+      padding: 0.1rem 0.4rem;
+      border: 1px solid var(--dim);
+      border-radius: 3px;
+      font-size: 0.9em;
+      white-space: nowrap;
+    }
 
     .actions {
       display: flex;
       gap: 1rem;
-      margin-top: 2.5rem;
+      margin: 2rem 0 1.25rem;
       flex-wrap: wrap;
     }
 
@@ -67,9 +137,9 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      padding: 0.75rem 1.5rem;
+      padding: 0.7rem 1.25rem;
       font-family: inherit;
-      font-size: 1rem;
+      font-size: 0.95rem;
       text-decoration: none;
       border: 1px solid var(--teal);
       transition: background 0.15s ease, color 0.15s ease;
@@ -83,23 +153,22 @@
     .btn-secondary:hover { background: var(--teal); color: var(--bg); }
 
     footer {
-      position: fixed;
-      bottom: 1.5rem;
-      left: 0;
-      right: 0;
-      text-align: center;
+      margin-top: 4rem;
       color: var(--muted);
       font-size: 0.8rem;
-      padding: 0 2rem;
     }
+    footer a { color: var(--muted); }
+    footer a:hover { color: var(--teal); }
 
     @media (max-width: 480px) {
-      body { padding: 1.5rem; font-size: 0.95rem; }
+      body { padding: 2rem 1.25rem 2.5rem; font-size: 0.95rem; }
       .eyebrow { margin-bottom: 2rem; font-size: 0.75rem; }
       .eyebrow .sep { margin: 0 0.25rem; }
+      h1 { font-size: 1.6rem; margin-bottom: 1.25rem; }
+      h2 { font-size: 0.75rem; margin-top: 3rem; }
+      pre { font-size: 0.75rem; padding: 0.75rem 1rem; }
       .actions { flex-direction: column; gap: 0.75rem; }
       .btn { width: 100%; }
-      footer { font-size: 0.7rem; bottom: 1rem; }
     }
   </style>
 </head>
@@ -113,25 +182,78 @@
       <span class="sep">|</span> <a href="/providers/">for Providers</a>
     </p>
 
-    <p>Today, five companies run the AI cloud. They decide who gets to use it, what it costs, and when it disappears.</p>
+    <h1>Distributed AI inference for the world</h1>
 
-    <p>Meanwhile, a billion laptops sleep at night.</p>
+    <p>Using AI should not depend on a few large companies. Open models can run on computers people already own, and when those computers are idle, they could be answering someone on the other side of the world.</p>
 
-    <p>Airbnb did it with extra rooms. Teale does it with idle laptops.</p>
+    <p>Teale is building the market that connects the two. Owners offer spare computing power. People and programs use it through one API. What changes hands is tokens, the small pieces of text a model reads and writes.</p>
 
-    <p>Install Teale on your device and when you aren't using it,<br>it powers AI for someone around the world.</p>
-
-    <p class="muted">Free forever. Open source.</p>
+    <p class="muted">Where we are: anyone can use the API today. The machines that answer are still a founding group that we approve one by one. Opening that up is what we are working on now.</p>
 
     <div class="actions">
-      <a class="btn btn-primary" data-platform="mac" href="https://github.com/teale-ai/teale-mono/releases/download/mac-v2026.06.25.1900/Teale.dmg">Download for Mac</a>
-      <a class="btn btn-primary" data-platform="win" href="https://github.com/teale-ai/teale-mono/releases/download/teale-2026.09.05.0918/Teale.exe">Download for Windows</a>
-      <a class="btn btn-primary" data-platform="linux" href="https://github.com/teale-ai/teale-mono/releases/download/teale-2026.06.25.1900/Teale-linux-x86_64.tar.gz">Download for Linux</a>
-      <a class="btn btn-secondary" href="https://github.com/teale-ai" target="_blank" rel="noopener">View on GitHub</a>
+      <a class="btn btn-primary" href="#developers">Use the API</a>
+      <a class="btn btn-secondary" href="#earn">Offer a machine</a>
+      <a class="btn btn-secondary" href="https://gateway.teale.com" target="_blank" rel="noopener">See the network live</a>
     </div>
-    <p class="muted" style="margin-top: 1.25rem; font-size: 0.8rem;">Early tester builds — you'll need to bypass your OS security prompt on first launch (Gatekeeper on Mac, SmartScreen on Windows). Linux ships today as an unsigned x86_64 tarball. The apps aren't signed yet.</p>
+
+    <h2>What works today</h2>
+
+    <h3 id="developers">One API for open models</h3>
+    <p class="muted">Software written for the OpenAI or Anthropic API can use Teale for text: change the address and the key, and ask for a model Teale lists. Ask for <span class="inline-code">teale/auto</span> and Teale picks the smallest available model that fits your request, or name the model you want. Image inputs and Anthropic's server tools are not supported yet.</p>
+    <pre tabindex="0" aria-label="Example request"><code>curl https://gateway.teale.com/v1/chat/completions \
+  -H "Authorization: Bearer $TEALE_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "model": "teale/auto",
+    "messages": [{"role": "user", "content": "Hello"}]
+  }'</code></pre>
+    <p class="muted">You make your own key. There is no invite and no approval, and your first sign-in comes with a small free credit. <a href="https://github.com/teale-ai/teale-mono/blob/main/docs/consuming-inference.md" target="_blank" rel="noopener">How to get a key</a></p>
+
+    <h3>Set-up for coding agents</h3>
+    <p class="muted">The Teale command-line tool writes the settings that point Claude Code, Codex, OpenCode or Hermes at Teale, and can take them out again. The <a href="https://github.com/teale-ai/teale-mono/releases/tag/cli-v2026.12.19.2057" target="_blank" rel="noopener">Linux release</a> has this command; on a Mac you build the tool from source to get it, for now. <a href="https://github.com/teale-ai/teale-mono/blob/main/docs/harness-connections.md" target="_blank" rel="noopener">How to connect an agent</a></p>
+
+    <h3 id="download">An app for Mac, Windows and Linux</h3>
+    <p class="muted">Chat with an open model that runs on your own machine. It is free to use, and the model answers on the device. In the same app you can pick a model on the network instead. A network model costs credits and receives the earlier messages of the same chat, so look at which model is selected before you send.</p>
+    <div class="actions">
+      <a class="btn btn-primary" data-platform="mac" href="https://github.com/teale-ai/teale-mono/releases/download/mac-v2026.09.19.0611/Teale.dmg">Download for Mac</a>
+      <a class="btn btn-primary" data-platform="win" href="https://github.com/teale-ai/teale-mono/releases/download/teale-2026.12.24.0203/Teale.exe">Download for Windows</a>
+      <a class="btn btn-primary" data-platform="linux" href="https://github.com/teale-ai/teale-mono/releases/download/teale-2026.12.24.0203/Teale-linux-x86_64.tar.gz">Download for Linux</a>
+    </div>
+    <p class="muted small">These are early builds, and your system may warn you the first time you open one. The Mac app needs Apple Silicon and macOS 14 or later; it is signed, but not yet notarized by Apple. The Windows and Linux builds are not signed. Linux is x86_64 only.</p>
+
+    <h3>Speech to text</h3>
+    <p class="muted">Send a voice note and get the text back. The network hands the recording to a Mac that runs a speech model. It is in production use by a first group of teams since December 2026. Access is granted by Teale, so you cannot sign up for this one yet.</p>
+
+    <h3 id="use">Everyday file tasks</h3>
+    <p class="muted">Turn a bank statement into a spreadsheet, turn a scan into a Word document, or restore an old photo. Drop a file, say what you want, and get it back done. It is free right now and needs no account. The work is done by software on our own machines, and files are deleted after 7 days. <a href="/tasks/">See the file tasks</a></p>
+
+    <h3>Books you can check</h3>
+    <p class="muted">Use of the network is paid in credits. When a machine answers a request, 70% of the credits charged go to that machine, 25% are set aside for the other machines standing by, and the rest goes to Teale. The gateway publishes <a href="https://gateway.teale.com/v1/solvency" target="_blank" rel="noopener">what it owes in credits and what its treasury holds</a>, with the treasury's address on the Solana blockchain. <a href="https://github.com/teale-ai/teale-mono" target="_blank" rel="noopener">The code is open source</a>.</p>
+
+    <h2>What we are building now</h2>
+
+    <h3 id="earn">Opening the network to more machines</h3>
+    <p class="muted">Today the network sends work only to machines on a list we keep. You can install the app and run models for yourself, but your machine will not serve other people or earn credits yet. We are preparing the first tests with an outside supplier. If you have machines or model capacity to offer, <a href="/providers/">talk to us</a>.</p>
+
+    <h3>More languages for speech</h3>
+    <p class="muted">We are adding speech models that handle more languages.</p>
+
+    <h3>One-step install for teams of AI agents</h3>
+    <p class="muted">Some teams run several AI agents side by side. We are making Teale something such a team can add in one step.</p>
+
+    <h2>Where to go next</h2>
+    <ul>
+      <li><a href="/developers/">Developer page</a>: call Teale from the OpenAI SDK.</li>
+      <li><a href="/providers/">Provider page</a>: offer machines or model capacity.</li>
+      <li><a href="/docs/">Docs</a>: install the app and run models on your own machine.</li>
+      <li><a href="https://gateway.teale.com" target="_blank" rel="noopener">Live network</a>: the models, prices and the number of machines connected right now.</li>
+      <li><a href="https://github.com/teale-ai" target="_blank" rel="noopener">GitHub</a>: read the code.</li>
+    </ul>
   </main>
-  <footer>Teale - distributed and democratized ai inference for the world</footer>
+  <footer>
+    <p>Teale - distributed and democratized AI inference for the world</p>
+    <p><a href="/privacy-policy.html">Privacy</a> ∙ <a href="/terms.html">Terms</a></p>
+  </footer>
   <script src="/auto-release.js" defer></script>
 </body>
 </html>
