@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Distributed, private and local AI inference: Teale FAQ</title>
+  <meta name="description" content="Plain answers about distributed inference, what it costs, what stays private, which open models you can use, running an LLM locally and earning credits.">
+  <meta property="og:title" content="Distributed, private and local AI inference: Teale FAQ">
+  <meta property="og:description" content="Plain answers about distributed inference, what it costs, what stays private, which open models you can use, running an LLM locally and earning credits.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://teale.com/faq/">
+  <meta property="og:site_name" content="Teale">
+  <meta property="og:image" content="https://teale.com/share/teale.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Teale: distributed AI inference for the world">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Distributed, private and local AI inference: Teale FAQ">
+  <meta name="twitter:description" content="Plain answers about distributed inference, what it costs, what stays private, which open models you can use, running an LLM locally and earning credits.">
+  <meta name="twitter:image" content="https://teale.com/share/teale.png">
+  <link rel="canonical" href="https://teale.com/faq/">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="icon" type="image/png" sizes="1024x1024" href="/favicon.png">
+  <link rel="apple-touch-icon" href="/favicon.png">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --bg: #0f172a;
+      --teal: #14b8a6;
+      --muted: #94a3b8;
+      --dim: #475569;
+      --codebg: #111c33;
+    }
+
+    html, body { min-height: 100vh; }
+
+    body {
+      background: var(--bg);
+      color: var(--teal);
+      font-family: 'SF Mono', 'Fira Code', 'Cascadia Code', ui-monospace, Menlo, monospace;
+      font-size: 1rem;
+      line-height: 1.7;
+      padding: 4rem 2rem 3rem;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    main, footer {
+      max-width: 720px;
+      width: 100%;
+      margin: 0 auto;
+    }
+
+    .eyebrow {
+      color: var(--muted);
+      font-size: 0.85rem;
+      letter-spacing: 0.05em;
+      margin-bottom: 3rem;
+    }
+    .eyebrow a { color: var(--muted); text-decoration: none; white-space: nowrap; transition: color 0.15s ease; }
+    .eyebrow a:hover { color: var(--teal); }
+    .eyebrow .current { color: var(--teal); }
+    .eyebrow .sep { margin: 0 0.35rem; opacity: 0.6; }
+
+    h1 {
+      font-size: 1.9rem;
+      line-height: 1.25;
+      letter-spacing: -0.02em;
+      margin-bottom: 1.75rem;
+    }
+
+    h2 {
+      font-size: 0.85rem;
+      font-weight: normal;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      margin: 4rem 0 1.75rem;
+      padding-bottom: 0.5rem;
+      border-bottom: 1px solid var(--dim);
+    }
+
+    h3 {
+      font-size: 1rem;
+      margin: 2.25rem 0 0.4rem;
+    }
+
+    h2, h3 { scroll-margin-top: 1.5rem; }
+
+    h2 { font-size: 1rem; font-weight: bold; color: var(--teal); text-transform: none; letter-spacing: normal; margin: 2.5rem 0 0.4rem; padding-bottom: 0; border-bottom: none; }
+
+    p { margin-bottom: 1.2rem; }
+
+    .muted { color: var(--muted); }
+    .small { font-size: 0.8rem; }
+
+    main a:not(.btn) { color: var(--teal); text-underline-offset: 0.2em; }
+    main .eyebrow a:not(.current) { color: var(--muted); }
+    main .eyebrow a:hover { color: var(--teal); }
+
+    a:focus-visible, pre:focus-visible { outline: 2px solid var(--teal); outline-offset: 3px; }
+
+    ul { list-style: none; }
+
+    li {
+      color: var(--muted);
+      margin-bottom: 0.75rem;
+      padding-left: 1.4rem;
+      position: relative;
+    }
+
+    li::before {
+      content: ">";
+      position: absolute;
+      left: 0;
+      color: var(--teal);
+    }
+
+    pre {
+      background: var(--codebg);
+      border: 1px solid var(--dim);
+      border-radius: 4px;
+      padding: 1rem 1.25rem;
+      overflow-x: auto;
+      font-size: 0.85rem;
+      line-height: 1.5;
+      margin-bottom: 1.2rem;
+    }
+
+    code { font-family: inherit; }
+
+    .inline-code {
+      background: var(--codebg);
+      padding: 0.1rem 0.4rem;
+      border: 1px solid var(--dim);
+      border-radius: 3px;
+      font-size: 0.9em;
+      white-space: nowrap;
+    }
+
+    .actions {
+      display: flex;
+      gap: 1rem;
+      margin: 2rem 0 1.25rem;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0.7rem 1.25rem;
+      font-family: inherit;
+      font-size: 0.95rem;
+      text-decoration: none;
+      border: 1px solid var(--teal);
+      transition: background 0.15s ease, color 0.15s ease;
+      cursor: pointer;
+    }
+
+    .btn-primary { background: var(--teal); color: var(--bg); }
+    .btn-primary:hover { background: transparent; color: var(--teal); }
+
+    .btn-secondary { background: transparent; color: var(--teal); }
+    .btn-secondary:hover { background: var(--teal); color: var(--bg); }
+
+    footer {
+      margin-top: 4rem;
+      color: var(--muted);
+      font-size: 0.8rem;
+    }
+    footer a { color: var(--muted); }
+    footer a:hover { color: var(--teal); }
+
+    @media (max-width: 480px) {
+      body { padding: 2rem 1.25rem 2.5rem; font-size: 0.95rem; }
+      .eyebrow { margin-bottom: 2rem; font-size: 0.75rem; }
+      .eyebrow .sep { margin: 0 0.25rem; }
+      h1 { font-size: 1.6rem; margin-bottom: 1.25rem; }
+      pre { font-size: 0.75rem; padding: 0.75rem 1rem; }
+      .actions { flex-direction: column; gap: 0.75rem; }
+      .btn { width: 100%; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <p class="eyebrow">
+      <a href="/">Teale</a> ∙ <a href="/">manifesto</a>
+      <span class="sep">|</span> <a href="/openclaw/">for OpenClaw</a>
+      <span class="sep">|</span> <a href="/hermes-agent/">for Hermes</a>
+      <span class="sep">|</span> <a href="/developers/">for Developers</a>
+      <span class="sep">|</span> <a href="/providers/">for Providers</a>
+    </p>
+
+    <h1>Questions about distributed, private and local AI inference</h1>
+
+    <h2 id="what-is-teale">What is Teale?</h2>
+    <p>Teale is a distributed AI inference network: it runs open models on computers people already own and serves them through one API. You can call it from software written for the OpenAI or Anthropic API. There is also a free app that runs an open model on your own Mac, Windows or Linux computer.</p>
+    <p class="muted small"><a href="/developers/">Use the API</a> ∙ <a href="/mac.html">Get the app</a></p>
+
+    <h2 id="how-distributed-inference-works">How does distributed inference work?</h2>
+    <p>Distributed inference means that many separate computers answer AI requests, instead of one company's data center. With Teale, your request goes to a gateway, which picks a connected machine that has the model loaded and passes the answer back to you. Some people call this decentralized inference; at Teale the gateway is still a central part.</p>
+    <p class="muted small"><a href="https://gateway.teale.com" target="_blank" rel="noopener">See the network live</a></p>
+
+    <h2 id="is-it-cheaper">Is distributed inference cheaper?</h2>
+    <p>It can be, but not for every model. The idea is to use computers that are already paid for. On 27 December 2026 Teale listed Hermes 3 8B at $0.10 per million tokens in and $0.20 out, while some other models cost less elsewhere. Compare the price of the same model before you move work.</p>
+    <p class="muted small"><a href="/developers/#models">Models and prices</a></p>
+
+    <h2 id="is-it-private">Is this private inference? What stays on my device?</h2>
+    <p>It is private when the model runs on your own computer: local requests stay on the device. A network model is different. The machine that serves it receives your request in plain text, with the earlier messages of the same chat. So look at which model is selected before you send something personal.</p>
+    <p class="muted small"><a href="/mac.html">Run a model on your own computer</a></p>
+
+    <h2 id="which-open-models">Which open models can I use?</h2>
+    <p>On 27 December 2026 the network served Hermes 3 8B, Qwen 3.6 35B and GLM 5.3 Flash; the list changes as machines load other models. In the app you choose a model that fits your computer's memory. The Mac app's catalog starts at Llama 3.2 1B and goes up to far larger models.</p>
+    <p class="muted small"><a href="https://gateway.teale.com" target="_blank" rel="noopener">Live list</a></p>
+
+    <h2 id="openai-client">How do I use Teale from an OpenAI client?</h2>
+    <p>Change two settings: set the base URL to https://gateway.teale.com/v1 and use a Teale key. Then ask for teale/auto, which picks the smallest available model that fits your request, or name a model from the list. You make the key yourself, without an invite. It works for text; image inputs are not supported yet.</p>
+    <p class="muted small"><a href="/developers/">Code examples</a></p>
+
+    <h2 id="run-an-llm-locally">How do I run an LLM locally with Teale?</h2>
+    <p>Install the Teale app, load a model in its Supply tab, then chat with it in the teale tab. The app is free, and a local model costs no credits. The Mac app needs Apple Silicon and macOS 14 or later, and the Linux app is x86_64 only. These are early builds, so your system may warn you.</p>
+    <p class="muted small"><a href="/mac.html">Download the app</a></p>
+
+    <h2 id="earn-from-an-idle-computer">Can I earn from an idle Mac or GPU?</h2>
+    <p>Not yet, unless Teale has approved your machine. Today the network sends work only to machines on a list we keep, so a new machine will not serve other people or earn credits yet. When an approved machine answers a request, 70% of the credits charged for it go to that machine.</p>
+    <p class="muted small"><a href="/providers/">Offer a machine</a></p>
+  </main>
+  <footer>
+    <p>Teale - distributed and democratized AI inference for the world</p>
+    <p><a href="/privacy-policy.html">Privacy</a> ∙ <a href="/terms.html">Terms</a></p>
+  </footer>
+</body>
+</html>
