@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- The pages the task tool does not list. /tasks/ and its pages are in /sitemap.xml. -->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://teale.com/</loc><lastmod>2026-12-27</lastmod></url>
+  <url><loc>https://teale.com/developers/</loc><lastmod>2026-12-27</lastmod></url>
+  <url><loc>https://teale.com/mac.html</loc><lastmod>2026-12-27</lastmod></url>
+  <url><loc>https://teale.com/providers/</loc><lastmod>2026-12-27</lastmod></url>
+  <url><loc>https://teale.com/openclaw/</loc><lastmod>2026-12-27</lastmod></url>
+  <url><loc>https://teale.com/hermes-agent/</loc><lastmod>2026-12-27</lastmod></url>
+  <url><loc>https://teale.com/switch/</loc><lastmod>2026-12-27</lastmod></url>
+  <url><loc>https://teale.com/faq/</loc><lastmod>2026-12-27</lastmod></url>
+  <url><loc>https://teale.com/docs/</loc><lastmod>2026-12-27</lastmod></url>
+  <url><loc>https://teale.com/docs/faq/</loc><lastmod>2026-12-27</lastmod></url>
+  <url><loc>https://teale.com/docs/getting-started/quickstart-chat/</loc><lastmod>2026-12-27</lastmod></url>
+  <url><loc>https://teale.com/docs/getting-started/quickstart-api/</loc><lastmod>2026-12-27</lastmod></url>
+  <url><loc>https://teale.com/docs/guides/manage-models/</loc><lastmod>2026-12-27</lastmod></url>
+  <url><loc>https://teale.com/docs/api/</loc><lastmod>2026-12-27</lastmod></url>
+  <url><loc>https://teale.com/docs/api/chat-completions/</loc><lastmod>2026-12-27</lastmod></url>
+  <url><loc>https://teale.com/docs/api/models/</loc><lastmod>2026-12-27</lastmod></url>
+  <url><loc>https://teale.com/docs/api/health/</loc><lastmod>2026-12-27</lastmod></url>
+  <url><loc>https://teale.com/docs/api/app-models/</loc><lastmod>2026-12-27</lastmod></url>
+  <url><loc>https://teale.com/docs/api/app-snapshot/</loc><lastmod>2026-12-27</lastmod></url>
+  <url><loc>https://teale.com/privacy-policy.html</loc></url>
+  <url><loc>https://teale.com/terms.html</loc></url>
+</urlset>
