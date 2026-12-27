@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="generator" content="Docusaurus v3.10.2">
 <title data-rh="true">Manage Models | Teale Docs</title><meta data-rh="true" name="viewport" content="width=device-width,initial-scale=1"><meta data-rh="true" name="twitter:card" content="summary_large_image"><meta data-rh="true" property="og:image" content="https://teale.com/share/teale.png"><meta data-rh="true" name="twitter:image" content="https://teale.com/share/teale.png"><meta data-rh="true" property="og:url" content="https://teale.com/docs/guides/manage-models/"><meta data-rh="true" property="og:locale" content="en"><meta data-rh="true" name="docusaurus_locale" content="en"><meta data-rh="true" name="docsearch:language" content="en"><meta data-rh="true" property="og:site_name" content="Teale"><meta data-rh="true" name="docusaurus_version" content="current"><meta data-rh="true" name="docusaurus_tag" content="docs-default-current"><meta data-rh="true" name="docsearch:version" content="current"><meta data-rh="true" name="docsearch:docusaurus_tag" content="docs-default-current"><meta data-rh="true" property="og:title" content="Manage Models | Teale Docs"><meta data-rh="true" name="description" content="Download, load, and organize the models Teale uses for inference. Teale supports GGUF models via llama.cpp and MLX models for Apple Silicon."><meta data-rh="true" property="og:description" content="Download, load, and organize the models Teale uses for inference. Teale supports GGUF models via llama.cpp and MLX models for Apple Silicon."><link data-rh="true" rel="icon" href="/docs/img/favicon.ico"><link data-rh="true" rel="canonical" href="https://teale.com/docs/guides/manage-models/"><link data-rh="true" rel="alternate" href="https://teale.com/docs/guides/manage-models/" hreflang="en"><link data-rh="true" rel="alternate" href="https://teale.com/docs/guides/manage-models/" hreflang="x-default"><script data-rh="true" type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Manage Models","item":"https://teale.com/docs/guides/manage-models"}]}</script><link rel="stylesheet" href="/docs/assets/css/styles.8875c8cc.css">
-<script src="/docs/assets/js/runtime~main.c9218dc7.js" defer="defer"></script>
+<script src="/docs/assets/js/runtime~main.9f30feda.js" defer="defer"></script>
 <script src="/docs/assets/js/main.2d033a40.js" defer="defer"></script>
 </head>
 <body>
@@ -15,7 +15,7 @@
 <p>The app separates two things:</p>
 <ul>
 <li class=""><strong>supply</strong> holds the models you can download and run on your own computer.</li>
-<li class=""><strong>demand</strong> and the chat in <strong>teale</strong> show the models that can answer now.</li>
+<li class=""><strong>demand</strong> and the chat in <strong>teale</strong> show the network models that are loaded on a connected machine. A model in the list can still be busy or unavailable.</li>
 </ul>
 <h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="local-models">Local models<a href="#local-models" class="hash-link" aria-label="Direct link to Local models" title="Direct link to Local models" translate="no">​</a></h2>
 <p>In <strong>supply</strong> you can download a model, load it into memory and unload it. The recommended model is the app&#x27;s own choice for your computer&#x27;s memory.</p>
@@ -27,7 +27,7 @@
 <table><thead><tr><th>Memory</th><th>Models in the catalog</th></tr></thead><tbody><tr><td>16 GB</td><td>Hermes 3 8B, Llama 3.1 8B</td></tr><tr><td>24 GB</td><td>also Qwen 3 8B</td></tr><tr><td>32 GB</td><td>also Mistral Small 3.2 24B</td></tr><tr><td>64 GB</td><td>also Llama 3.3 70B</td></tr></tbody></table>
 <p>The recommended model can be a smaller one, because the app keeps some memory free.</p>
 <h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="network-models">Network models<a href="#network-models" class="hash-link" aria-label="Direct link to Network models" title="Direct link to Network models" translate="no">​</a></h2>
-<p>A network model must be loaded on another machine that is connected now. The list therefore changes as machines load or unload models.</p>
+<p>The list shows models that are loaded on a connected machine, so it changes as machines load or unload models. The gateway can send your request to a machine that has the model loaded, or to one that can load it.</p>
 <p>The table <strong>teale network models</strong> in <strong>demand</strong> shows for each model:</p>
 <ul>
 <li class="">name and context length</li>
