@@ -50,10 +50,10 @@
 <li class=""><strong>Discovery:</strong> WebSocket relay at <code>wss://relay.teale.com/ws</code></li>
 <li class=""><strong>Transport:</strong> QUIC (Network.framework) for direct P2P, with relay fallback</li>
 <li class=""><strong>NAT traversal:</strong> STUN for public endpoint discovery, hole-punching for direct connections</li>
-<li class=""><strong>Encryption:</strong> Noise protocol (E2E), Ed25519 identity</li>
+<li class=""><strong>Encryption:</strong> Noise protocol after a successful handshake, Ed25519 identity</li>
 <li class=""><strong>Module:</strong> <code>WANKit</code></li>
 </ul>
-<p>WANProvider first attempts a direct QUIC connection. If NAT prevents it, traffic routes through the relay. In both cases, end-to-end encryption ensures the relay cannot read request or response data. See <a class="" href="/docs/concepts/security-model">Security Model</a> for details.</p>
+<p>WANProvider first attempts a direct QUIC connection. If NAT prevents it, traffic routes through the relay. After a successful Noise handshake, the relay cannot read request or response data. See <a class="" href="/docs/concepts/security-model">Security Model</a> for details.</p>
 <h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="compiler-mixture-of-models">Compiler (Mixture of Models)<a href="#compiler-mixture-of-models" class="hash-link" aria-label="Direct link to Compiler (Mixture of Models)" title="Direct link to Compiler (Mixture of Models)" translate="no">​</a></h2>
 <p>For complex queries that benefit from multiple specialized models working in parallel.</p>
 <ul>

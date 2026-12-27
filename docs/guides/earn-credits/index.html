@@ -35,7 +35,7 @@
 <h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="model-selection-by-ram">Model selection by RAM<a href="#model-selection-by-ram" class="hash-link" aria-label="Direct link to Model selection by RAM" title="Direct link to Model selection by RAM" translate="no">​</a></h3>
 <p>Teale picks the largest quantized model that fits in your available memory (total RAM minus 4 GB for the OS):</p>
 <table><thead><tr><th>Mac RAM</th><th>Usable for inference</th><th>Typical model</th></tr></thead><tbody><tr><td>16 GB</td><td>~12 GB</td><td>8B (4-bit)</td></tr><tr><td>32 GB</td><td>~28 GB</td><td>32B (4-bit)</td></tr><tr><td>64 GB</td><td>~60 GB</td><td>70B (4-bit)</td></tr><tr><td>128 GB</td><td>~124 GB</td><td>70B (8-bit) or 405B (4-bit)</td></tr></tbody></table>
-<p>Larger models are in higher demand and earn more per token.</p>
+<p>Each model has its own input and output rates, and request volume varies.</p>
 <h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="monitor-your-earnings">Monitor your earnings<a href="#monitor-your-earnings" class="hash-link" aria-label="Direct link to Monitor your earnings" title="Direct link to Monitor your earnings" translate="no">​</a></h2>
 <p>Check your balance at any time:</p>
 <div class="language-bash codeBlockContainer_Ckt0 theme-code-block" style="--prism-color:#bfc7d5;--prism-background-color:#292d3e"><div class="codeBlockContent_QJqH"><pre tabindex="0" class="prism-code language-bash codeBlock_bY9V thin-scrollbar" style="color:#bfc7d5;background-color:#292d3e"><code class="codeBlockLines_e6Vv"><div class="token-line" style="color:#bfc7d5"><span class="token plain">teale wallet balance</span><br></div></code></pre></div></div>
@@ -60,7 +60,7 @@
 <p><strong>Keep Teale updated.</strong> Newer versions include performance improvements and support for newer models.</p>
 </li>
 <li class="">
-<p><strong>More RAM = more earnings.</strong> Larger models serve more use cases and command higher prices.</p>
+<p><strong>More RAM fits larger models.</strong> Each model has its own input and output rates, and request volume varies.</p>
 </li>
 </ol>
 <h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="how-pricing-works">How pricing works<a href="#how-pricing-works" class="hash-link" aria-label="Direct link to How pricing works" title="Direct link to How pricing works" translate="no">​</a></h2>
@@ -73,7 +73,7 @@
 <li class=""><strong>quantMultiplier</strong> --- adjusts for quantization level (higher precision = higher cost)</li>
 </ul>
 <h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="electricity-cost-floor">Electricity cost floor<a href="#electricity-cost-floor" class="hash-link" aria-label="Direct link to Electricity cost floor" title="Direct link to Electricity cost floor" translate="no">​</a></h3>
-<p>Teale ensures you never lose money by enforcing an electricity cost floor. If the market price for a request would be less than the electricity required to serve it, your node declines the request.</p>
+<p>Gateway requests are billed at the selected model&#x27;s input and output rates. An approved machine earns a share of the credits charged for work it serves. Request volume varies.</p>
 <p>Configure your local electricity rate:</p>
 <div class="language-bash codeBlockContainer_Ckt0 theme-code-block" style="--prism-color:#bfc7d5;--prism-background-color:#292d3e"><div class="codeBlockContent_QJqH"><pre tabindex="0" class="prism-code language-bash codeBlock_bY9V thin-scrollbar" style="color:#bfc7d5;background-color:#292d3e"><code class="codeBlockLines_e6Vv"><div class="token-line" style="color:#bfc7d5"><span class="token plain">teale config set electricity_cost 0.12</span><br></div></code></pre></div></div>
 <p>The value is in USD per kWh. Teale uses this along with measured power draw to calculate your cost floor.</p>
