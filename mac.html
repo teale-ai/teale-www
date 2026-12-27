@@ -202,14 +202,14 @@
         <tr><td>A network model</td><td>The machine that serves it, in plain text, with the earlier messages of the same chat.</td></tr>
       </tbody>
     </table>
-    <p class="muted" style="margin-top: 1.2rem;">Both kinds stand in the same app, so look at which model is selected before you send. If the model you chose is no longer available, the app switches to another one, which can be a network model. A local model costs nothing. A network model costs credits.</p>
+    <p class="muted" style="margin-top: 1.2rem;">Both kinds stand in the same app, so look at which model is selected before you send. If your chosen model goes away, the app can select another available model, including a network model. A local model costs nothing. A network model costs credits.</p>
 
     <h2>Which models run locally</h2>
     <p class="muted">You load one from the app's Supply tab, and it has to fit your computer's memory. The Mac app's catalog includes Llama 3.2 1B and 3B, Gemma 3 4B, Hermes 3 8B, Qwen 3 8B, Gemma 3 27B and Qwen 3 32B.</p>
 
     <h2>Call it from your own programs</h2>
     <p class="muted">The Mac app answers requests in the OpenAI format at <span class="inline-code">http://127.0.0.1:11435/v1</span>. On Windows and Linux, the app's Demand tab shows the local address.</p>
-    <p class="muted">Name the model you have loaded. If a program asks the Mac app for a model that is not loaded, the app can pass the request on to the network, where it costs credits and is read in plain text by the machine that serves it.</p>
+    <p class="muted">Name the model you have loaded. Even through the local address, the Mac app can obtain a key automatically and send a request for an unloaded model to the network, where it costs credits and is read in plain text by the machine that serves it.</p>
 
     <h2>Earning with it</h2>
     <p class="muted">Not yet. Your machine will not serve other people or earn credits today; <a href="/providers/">this is how it stands</a>.</p>

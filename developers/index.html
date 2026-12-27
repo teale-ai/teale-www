@@ -214,20 +214,19 @@ response = client.chat.completions.create(
 )</code></pre>
 
     <h2>Let Teale pick the model, or name one</h2>
-    <p class="muted">Ask for <span class="inline-code">teale/auto</span> and Teale picks the smallest available model that fits your request, or name the model you want.</p>
+    <p class="muted">Ask for <span class="inline-code">teale/auto</span> and Teale picks the smallest eligible model for your request, or name the model you want. Some agent requests give priority to models selected for agents.</p>
     <pre tabindex="0" aria-label="Example: name a model"><code>response = client.chat.completions.create(
     model="nousresearch/hermes-3-llama-3.1-8b",
     messages=[{"role": "user", "content": "Hello"}],
 )</code></pre>
 
     <h2 id="models">Open models and what they cost</h2>
-    <p class="muted">You pay per token, the small pieces of text a model reads (in) and writes (out). These were the models and prices on 27 December 2026. The list changes as machines load other models: <a href="https://gateway.teale.com" class="link" target="_blank" rel="noopener">see the live list</a>.</p>
+    <p class="muted">You pay per token, the small pieces of text a model reads (in) and writes (out). With teale/auto you pay the rate of the model selected. Choose a specific model to know its rate in advance. These were the models and prices on 27 December 2026. The list changes as machines load other models: <a href="https://gateway.teale.com" class="link" target="_blank" rel="noopener">see the live list</a>.</p>
     <table>
       <thead>
         <tr><th>Model</th><th>USD per 1M tokens</th></tr>
       </thead>
       <tbody>
-        <tr><td>teale/auto</td><td>$0.10 in · $0.20 out</td></tr>
         <tr><td>Hermes 3 (Llama 3.1 8B)</td><td>$0.10 in · $0.20 out</td></tr>
         <tr><td>Qwen 3.6 35B A3B</td><td>$0.30 in · $0.60 out</td></tr>
         <tr><td>GLM 5.3 Flash</td><td>$0.30 in · $1.20 out</td></tr>

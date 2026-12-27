@@ -188,15 +188,15 @@
     <p class="muted">OpenClaw needs an OpenAI-compatible API, not one company's model. Teale gives you one for open models. You make your own key. There is no invite and no approval, and your first sign-in comes with a small free credit. <a href="https://github.com/teale-ai/teale-mono/blob/main/docs/consuming-inference.md" class="link" target="_blank" rel="noopener">How to get a key</a></p>
 
     <h2>Which model answers</h2>
-    <p class="muted">Ask for <span class="inline-code">teale/auto</span> and Teale picks the smallest available model that fits your request, or name the model you want. The <a href="https://gateway.teale.com" class="link" target="_blank" rel="noopener">live list</a> shows which models are up right now, with their prices and measured speeds.</p>
+    <p class="muted">Ask for <span class="inline-code">teale/auto</span> and Teale picks the smallest eligible model for your request, or name the model you want. Some agent requests give priority to models selected for agents. The <a href="https://gateway.teale.com" class="link" target="_blank" rel="noopener">live list</a> shows available models and prices. Speed figures, when available, are labeled as estimates or measurements.</p>
 
     <h2>What the network sees</h2>
     <p class="muted">A network model receives your request in plain text on the machine that serves it. Do not give an agent on the network anything you would not send to a third party.</p>
 
-    <h2>Switch in one step</h2>
-    <p class="muted">In OpenClaw, set the base URL to Teale and use your own key.</p>
-    <pre><code>export OPENAI_BASE_URL="https://gateway.teale.com/v1"
-export OPENAI_API_KEY="tk_live_..."</code></pre>
+    <h2>Switch your base URL</h2>
+    <p class="muted">In your client's OpenAI-compatible provider settings, enter this base URL and your Teale key, then choose a listed model.</p>
+    <pre><code>Base URL: https://gateway.teale.com/v1
+API key:  tk_live_...</code></pre>
 
     <div class="actions">
       <a class="btn btn-primary" data-platform="mac" href="https://github.com/teale-ai/teale-mono/releases/download/mac-v2026.09.19.0611/Teale.dmg">Download for Mac</a>
