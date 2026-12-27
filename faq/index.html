@@ -22,6 +22,78 @@
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
   <link rel="icon" type="image/png" sizes="1024x1024" href="/favicon.png">
   <link rel="apple-touch-icon" href="/favicon.png">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "What is Teale?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Teale is a distributed AI inference network: it runs open models on computers people already own and serves them through one API. You can call it from software written for the OpenAI or Anthropic API. There is also a free app that runs an open model on your own Mac, Windows or Linux computer."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How does distributed inference work?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Distributed inference means that many separate computers answer AI requests, instead of one company's data center. With Teale, your request goes to a gateway, which picks a connected machine that has the model loaded and passes the answer back to you. Some people call this decentralized inference; at Teale the gateway is still a central part."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Is distributed inference cheaper?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "It can be, but not for every model. The idea is to use computers that are already paid for. On 27 December 2026 Teale listed Hermes 3 8B at $0.10 per million tokens in and $0.20 out, while some other models cost less elsewhere. Compare the price of the same model before you move work."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Is this private inference? What stays on my device?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "It is private when the model runs on your own computer: local requests stay on the device. A network model is different. The machine that serves it receives your request in plain text, with the earlier messages of the same chat. So look at which model is selected before you send something personal."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Which open models can I use?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "On 27 December 2026 the network served Hermes 3 8B, Qwen 3.6 35B and GLM 5.3 Flash; the list changes as machines load other models. In the app you choose a model that fits your computer's memory. The Mac app's catalog starts at Llama 3.2 1B and goes up to far larger models."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How do I use Teale from an OpenAI client?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Change two settings: set the base URL to https://gateway.teale.com/v1 and use a Teale key. Then ask for teale/auto, which picks the smallest available model that fits your request, or name a model from the list. You make the key yourself, without an invite. It works for text; image inputs are not supported yet."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How do I run an LLM locally with Teale?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Install the Teale app, load a model in its Supply tab, then chat with it in the teale tab. The app is free, and a local model costs no credits. The Mac app needs Apple Silicon and macOS 14 or later, and the Linux app is x86_64 only. These are early builds, so your system may warn you."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Can I earn from an idle Mac or GPU?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Not yet, unless Teale has approved your machine. Today the network sends work only to machines on a list we keep, so a new machine will not serve other people or earn credits yet. When an approved machine answers a request, 70% of the credits charged for it go to that machine."
+        }
+      }
+    ]
+  }
+  </script>
   <style>
     * { margin: 0; padding: 0; box-sizing: border-box; }
 
