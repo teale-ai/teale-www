@@ -31,7 +31,7 @@ Agents can hand in the same jobs over plain HTTP for their person: https://teale
 - You drop: One photo: JPEG, PNG, WebP or HEIC.
 - You get: The restored picture, in the same shape as the original. When it has faces, also a second version with the faces repainted.
 - Regular price: ~~$5~~ Free during the promotion.
-- Typical time: 4 min 17 s from the start of the work to the finished file (median of 8 test runs)
+- Typical time: 4 min 17 s from the start of the work to the finished file (median of 9 test runs)
 - Limits: In the version with the faces kept, larger damage that lies on a face stays. A repainted face can stop looking like the person. That is why the first version leaves faces alone, and why you get both versions. Restored pictures can come out a little darker and more neutral in tone than a sepia original. One photo per job. You get a file, not a print.
 
 ### Remove a person or object from a photo
